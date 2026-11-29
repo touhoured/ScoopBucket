@@ -27,10 +27,11 @@
     },
     "uninstaller": {
         "script": [
-            "if ($cmd -ne 'uninstall') { return }",
-            "Invoke-ExternalCommand pnputil -ArgumentList @('/delete-driver', \"$dir\\btrfs.inf\", '/uninstall') -RunAs | Out-Null",
-            "Invoke-ExternalCommand pnputil -ArgumentList @('/delete-driver', \"$dir\\btrfs-vol.inf\", '/uninstall') -RunAs | Out-Null",
-            "Invoke-ExternalCommand sc -ArgumentList @('delete', 'btrfs') -RunAs | Out-Null"
+            "if ($cmd -eq 'uninstall') {",
+            "    Invoke-ExternalCommand pnputil -ArgumentList @('/delete-driver', \"$dir\\btrfs.inf\", '/uninstall') -RunAs | Out-Null",
+            "    Invoke-ExternalCommand pnputil -ArgumentList @('/delete-driver', \"$dir\\btrfs-vol.inf\", '/uninstall') -RunAs | Out-Null",
+            "    Invoke-ExternalCommand sc -ArgumentList @('delete', 'btrfs') -RunAs | Out-Null",
+            "}"
         ]
     },
     "checkver": "github",
