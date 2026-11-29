@@ -1,6 +1,6 @@
 {
     "version": "0.2.0",
-    "description": "Fast, lightweight text editor built in Rust with its own rendering engine",
+    "description": "A lighter, faster, more comfortable desktop editor",
     "homepage": "https://winc.si",
     "license": "Apache-2.0",
     "architecture": {
@@ -9,7 +9,13 @@
             "hash": "a50c666b8296f285732cd8676637ec738889c0a5d08155f0e190fef8594ceb7d"
         }
     },
-    "bin": "winc.exe",
+    "bin": [
+        [
+            "winc.exe",
+            "winc",
+            "--launcher"
+        ]
+    ],
     "shortcuts": [
         [
             "winc.exe",
