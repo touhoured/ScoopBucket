@@ -17,6 +17,9 @@
         "Invoke-ExternalCommand 'msiexec' -RunAs -ArgumentList @('/i', \"$dir\\setup.msi_\", \"INSTALLDIR=$dir\", '/quiet', '/norestart')",
         "Remove-Item \"$dir\\setup.msi_\""
     ],
+    "uninstaller": {
+        "script": "if ($cmd -eq 'uninstall') { wsl --uninstall }"
+    },
     "env_add_path": ".",
     "checkver": {
         "github": "https://api.github.com/repos/microsoft/WSL/releases",
