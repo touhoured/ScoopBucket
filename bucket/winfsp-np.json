@@ -2,13 +2,13 @@
     "version": "2.2",
     "description": "Set of software components that allows the creation of user mode file systems.",
     "homepage": "https://winfsp.dev/",
-    "license": "GPL-3.0-or-later",
+    "license": "GPL-3.0-only",
     "url": "https://github.com/winfsp/winfsp/releases/download/v2.2/winfsp-2.2.26323.msi#/setup.msi_",
     "hash": "36ce01f9eedbbe6842b7fb4bedc79d7d4f71983e8aceb6877b46a07b331c7e19",
     "installer": {
         "script": [
             "if (!(is_admin)) { error \"$app requires admin rights to $cmd\"; break }",
-            "$succ = Invoke-ExternalCommand msiexec -ArgumentList @('/i', \"$dir\\setup.msi_\", 'ADDLOCAL=F.Developer', '/qn')",
+            "$succ = Invoke-ExternalCommand msiexec -ArgumentList @('/i', \"$dir\\setup.msi_\", 'INSTALLDIR=$dir', '/qn')",
             "if(-not $succ) { break }"
         ]
     },
