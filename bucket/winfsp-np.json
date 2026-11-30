@@ -8,7 +8,7 @@
     "installer": {
         "script": [
             "if (!(is_admin)) { error \"$app requires admin rights to $cmd\"; break }",
-            "$succ = Invoke-ExternalCommand msiexec -ArgumentList @('/i', \"$dir\\setup.msi_\", \"INSTALLDIR=$dir\", '/qn')",
+            "$succ = Invoke-ExternalCommand msiexec -ArgumentList @('/i', \"$dir\\setup.msi_\", \"INSTALLDIR=$dir\\winfsp\", '/qn')",
             "if(-not $succ) { break }"
         ]
     },
