@@ -8,8 +8,16 @@
     "installer": {
         "script": [
             "if (!(is_admin)) { error \"$app requires admin rights to $cmd\"; break }",
-            "$succ = Invoke-ExternalCommand msiexec -ArgumentList @('/i', \"$dir\\setup.msi_\", 'INSTALLDIR=$dir', '/qn')",
+            "$succ = Invoke-ExternalCommand msiexec -ArgumentList @('/i', \"$dir\\setup.msi_\", \"INSTALLDIR=$dir\", '/qn')",
             "if(-not $succ) { break }"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "if ($cmd -eq 'update') { return }",
+            "if (!(is_admin)) { error \"$app requires admin rights to $cmd\"; break }",
+            "$succ = Invoke-ExternalCommand msiexec -ArgumentList @('/x', \"$dir\\setup.msi_\", '/qn')",
+            "if(-not $succ) { warn 'Uninstallation is not complete' }"
         ]
     },
     "checkver": {
