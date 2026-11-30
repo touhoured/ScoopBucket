@@ -40,13 +40,6 @@
         "}",
         "reg import \"$dir\\install-context.reg\""
     ],
-    "uninstaller": {
-        "script": [
-            "if ($cmd -eq 'uninstall') {",
-            "    reg import \"$dir\\uninstall-context.reg\"",
-            "}"
-        ]
-    },
     "bin": "notepad++.exe",
     "shortcuts": [
         [
@@ -67,6 +60,13 @@
         "stylers.xml",
         "userDefineLang.xml"
     ],
+    "uninstaller": {
+        "script": [
+            "if ($cmd -eq 'uninstall') {",
+            "    reg import \"$dir\\uninstall-context.reg\"",
+            "}"
+        ]
+    },
     "checkver": {
         "github": "https://github.com/notepad-plus-plus/notepad-plus-plus"
     },

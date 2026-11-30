@@ -3,9 +3,7 @@
     "description": "A free, open source, and cross-platform media player",
     "homepage": "https://mpv.io",
     "license": "LGPL-2.1-or-later,GPL-2.0-or-later",
-    "notes": [
-        "You can use Icaros ('nonportable/icaros-np') to enable thumbnails for all media types."
-    ],
+    "notes": "You can use Icaros ('nonportable/icaros-np') to enable thumbnails for all media types.",
     "suggest": {
         "yt-dlp": "yt-dlp"
     },
@@ -19,17 +17,17 @@
             "hash": "6ea73a506a9c4372b253494c84b1a58d7b2cd09bcd290e4521cddee1f74401c6"
         }
     },
+    "post_install": "'' | & \"$dir\\mpv-register.bat\"",
     "shortcuts": [
         [
             "mpv.exe",
             "mpv"
         ]
     ],
-    "post_install": "'' | & \"$dir\\mpv-register.bat\"",
+    "persist": "portable_config",
     "uninstaller": {
         "script": "if ($cmd -eq 'uninstall') { '' | & \"$dir\\mpv-unregister.bat\" }"
     },
-    "persist": "portable_config",
     "checkver": {
         "github": "https://github.com/mpv-player/mpv"
     },
