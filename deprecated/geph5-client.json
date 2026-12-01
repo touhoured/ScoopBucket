@@ -6,11 +6,11 @@
     "architecture": {
         "64bit": {
             "url": "https://github.com/touhoured/geph5-autobuild/releases/download/geph5-client-v0.3.0/geph5-client-x86_64-pc-windows-msvc-v0.3.0.zip",
-            "hash": "8120c4257adcc1fb0560efd980cd51e5e0ff9e379493257aa407670c07aef83b",
+            "hash": "8120c4257adcc1fb0560efd980cd51e5e0ff9e379493257aa407670c07aef83b"
         },
         "32bit": {
             "url": "https://github.com/touhoured/geph5-autobuild/releases/download/geph5-client-v0.3.0/geph5-client-i686-pc-windows-msvc-v0.3.0.zip",
-            "hash": "99a89283469a45601914d5d003d5ae282486580026d2a4ffafd5f3ef5f03facb",
+            "hash": "99a89283469a45601914d5d003d5ae282486580026d2a4ffafd5f3ef5f03facb"
         }
     },
     "bin": "geph5-client.exe",
