@@ -10,7 +10,7 @@
     "hash": "7ee7e9813b8c9369eaf72e67aa35f0fa1e8e20b01af235ef8c352f7325735d23",
     "innosetup": true,
     "pre_install": [
-        "if (scoop prefix systeminformer-nightly) {",
+        "if (installed systeminformer-nightly) {",
         "    if ($architecture -eq '64bit') {",
         "        Copy-Item -Path \"$(scoop prefix systeminformer-nightly)\\ksidyn.*\" -Destination \"$dir\\AMD64\\\" -Force",
         "    }",
