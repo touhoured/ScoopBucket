@@ -1,4 +1,11 @@
-if (!$env:SCOOP_HOME) { $env:SCOOP_HOME = Convert-Path (scoop prefix scoop) }
-$formatjson = "$env:SCOOP_HOME/bin/formatjson.ps1"
-$path = "$PSScriptRoot/../bucket" # checks the parent dir
-& $formatjson -Dir $path @Args
+param(
+    [string] $App = '*',
+    [string[]] $Dir = @("$PSScriptRoot/../bucket", "$PSScriptRoot/../deprecated")
+)
+
+$ScoopHome = $env:SCOOP_HOME
+if (!$ScoopHome) { $ScoopHome = scoop prefix scoop }
+
+foreach ($Path in $Dir) {
+    & "$ScoopHome/bin/formatjson.ps1" -App $App -Dir $Path
+}
