@@ -24,6 +24,7 @@
             "mpv"
         ]
     ],
+    "bin": "mpv.exe",
     "persist": "portable_config",
     "uninstaller": {
         "script": "if ($cmd -eq 'uninstall') { '' | & \"$dir\\mpv-unregister.bat\" }"
