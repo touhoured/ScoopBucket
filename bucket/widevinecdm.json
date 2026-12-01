@@ -1,0 +1,41 @@
+{
+    "version": "4.10.3112.0",
+    "description": "Google Widevine Content Decryption Module for DRM-protected media playback.",
+    "homepage": "https://www.widevine.com/",
+    "license": "Proprietary",
+    "architecture": {
+        "64bit": {
+            "url": "https://edgedl.me.gvt1.com/edgedl/release2/chrome_component/acomjnhpjyodpde7g3m33u5nkqoa_4.10.3112.0/oimompecagnajdejgnnjijobebaeigek_4.10.3112.0_win64_a5xadnsxzavp7cn4ay5kc6gq6u.crx3#/widevine.7z",
+            "hash": "sha512:ae8624becb7619dd9602f416203c54096ae0e23c4c2574c8069e633f9682b0b9bf5bbb95e94fca6610b9581746d5ed648fd41c47d762b174bd5d632937df6689"
+        },
+        "arm64": {
+            "url": "https://edgedl.me.gvt1.com/edgedl/release2/chrome_component/dwkibvowtnp3ccsioc42ee5t4a_4.10.3112.0/oimompecagnajdejgnnjijobebaeigek_4.10.3112.0_win_arm64_adrud4pksl7zkkzbg67adpiiepba.crx3#/widevine.7z",
+            "hash": "sha512:ed45700ad1068c5e28468517460e79c06da24fd2d7cbb63750e925b1d527eb371c19af0e3141b9cd19e34949f0d6c27726bac482c47708b360d2df1cdb7d472a"
+        }
+    },
+    "extract_to": "WidevineCdm",
+    "checkver": {
+        "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/main/toolkit/content/gmp-sources/widevinecdm.json",
+        "regex": "\"(?<x64>https://[^\"]+_(?<version>[\\d.]+)_win64_[^\"]+)\"\\s*,\\s*\"(?<arm64>https://[^\"]+)\"",
+        "jsonpath": "$.vendors['gmp-widevinecdm'].platforms['WINNT_x86_64-msvc','WINNT_aarch64-msvc-aarch64'].fileUrl",
+        "replace": "${version}"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "$matchX64#/widevine.7z",
+                "hash": {
+                    "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/main/toolkit/content/gmp-sources/widevinecdm.json",
+                    "jsonpath": "$.vendors['gmp-widevinecdm'].platforms['WINNT_x86_64-msvc'].hashValue"
+                }
+            },
+            "arm64": {
+                "url": "$matchArm64#/widevine.7z",
+                "hash": {
+                    "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/main/toolkit/content/gmp-sources/widevinecdm.json",
+                    "jsonpath": "$.vendors['gmp-widevinecdm'].platforms['WINNT_aarch64-msvc-aarch64'].hashValue"
+                }
+            }
+        }
+    }
+}
