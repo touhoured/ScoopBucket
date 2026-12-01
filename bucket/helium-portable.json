@@ -4,6 +4,9 @@
     "homepage": "https://helium.computer",
     "license": "BSD-3-Clause AND GPL-3.0-or-later",
     "depends": "chrome-plus",
+    "suggest": {
+        "Widevine DRM playback": "widevinecdm"
+    },
     "architecture": {
         "64bit": {
             "url": "https://github.com/imputnet/helium-windows/releases/download/0.22.5.1/helium_0.22.5.1_x64-windows.zip",
@@ -20,20 +23,8 @@
         "ensure \"$persist_dir\\cache\"",
         "ensure \"$persist_dir\\data\"",
         "Copy-Item -Path \"$(scoop prefix chrome-plus)\\*\" -Destination \"$dir\" -Recurse",
-        "",
-        "foreach ($src in @(",
-        "    \"$(scoop prefix googlechrome)\\*\\WidevineCdm\"",
-        "    \"$(scoop prefix chrome-portable)\\*\\WidevineCdm\"",
-        "    \"$(scoop prefix webview2)\\WidevineCdm\"",
-        "    \"$env:ProgramFiles\\Microsoft\\Edge\\Application\\*\\WidevineCdm\"",
-        "    \"$env:ProgramFiles\\Microsoft\\EdgeWebView\\Application\\*\\WidevineCdm\"",
-        "    \"${env:ProgramFiles(x86)}\\Microsoft\\Edge\\Application\\*\\WidevineCdm\"",
-        "    \"${env:ProgramFiles(x86)}\\Microsoft\\EdgeWebView\\Application\\*\\WidevineCdm\"",
-        ")) {",
-        "    try {",
-        "        Copy-Item $src \"$dir\\WidevineCdm\" -Recurse",
-        "        break",
-        "    } catch {}",
+        "if (installed widevinecdm) {",
+        "    Copy-Item \"$(scoop prefix widevinecdm)\\WidevineCdm\" -Destination $dir -Recurse -Force",
         "}"
     ],
     "bin": [
