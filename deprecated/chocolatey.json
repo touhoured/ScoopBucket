@@ -1,29 +1,29 @@
 {
-    "version": "2.7.4",
-    "description": "Chocolatey - the package manager for Windows",
-    "homepage": "https://chocolatey.org/",
-    "license": "Apache-2.0",
-    "url": "https://github.com/chocolatey/choco/releases/download/2.7.4/chocolatey.2.7.4.nupkg",
-    "hash": "aec2dbd6ce91b7378eb4a0c21524e748d30332ea856e898404999f77328bd504",
-    "extract_dir": "tools/chocolateyInstall",
-    "bin": "choco.exe",
-    "env_add_path": "bin",
-    "env_set": {
-        "ChocolateyInstall": "$dir"
-    },
-    "persist": [
-        ".chocolatey",
-        "bin",
-        "config",
-        "lib",
-        "lib-bad",
-        "lib-bkp",
-        "logs"
-    ],
-    "checkver": {
-        "github": "https://github.com/chocolatey/choco"
-    },
-    "autoupdate": {
-        "url": "https://github.com/chocolatey/choco/releases/download/$version/chocolatey.$version.nupkg"
-    }
+  "version": "2.7.4",
+  "description": "Chocolatey - the package manager for Windows",
+  "homepage": "https://chocolatey.org/",
+  "license": "Apache-2.0",
+  "url": "https://github.com/chocolatey/choco/releases/download/2.7.4/chocolatey.2.7.4.nupkg",
+  "hash": "aec2dbd6ce91b7378eb4a0c21524e748d30332ea856e898404999f77328bd504",
+  "extract_dir": "tools/chocolateyInstall",
+  "env_add_path": "bin",
+  "env_set": {
+    "ChocolateyInstall": "$dir"
+  },
+  "bin": "choco.exe",
+  "persist": [
+    ".chocolatey",
+    "bin",
+    "config",
+    "lib",
+    "lib-bad",
+    "lib-bkp",
+    "logs"
+  ],
+  "checkver": {
+    "github": "https://github.com/chocolatey/choco"
+  },
+  "autoupdate": {
+    "url": "https://github.com/chocolatey/choco/releases/download/$version/chocolatey.$version.nupkg"
+  }
 }

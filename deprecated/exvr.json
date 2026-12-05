@@ -1,20 +1,20 @@
 {
-    "version": "0.8.2.5",
-    "description": "This is a project for PC users who want to experience VR without a headset.",
-    "homepage": "https://github.com/xiaofeiyu0723/ExVR",
-    "license": "GPL-3.0",
-    "url": "https://github.com/xiaofeiyu0723/ExVR/releases/download/0.8.2.5/ExVR_0.8.2.5.zip",
-    "hash": "d537a03a2df41d42bdda5cc353bcfc33b411ed1335bc894aab0222959d5b08fa",
-    "shortcuts": [
-        [
-            "main.exe",
-            "ExVR"
-        ]
-    ],
-    "extract_dir": "ExVR_0.8.2.5",
-    "checkver": "github",
-    "autoupdate": {
-        "extract_dir": "ExVR_$version",
-        "url": "https://github.com/xiaofeiyu0723/ExVR/releases/download/$version/ExVR_$version.zip"
-    }
+  "version": "0.8.2.5",
+  "description": "This is a project for PC users who want to experience VR without a headset.",
+  "homepage": "https://github.com/xiaofeiyu0723/ExVR",
+  "license": "GPL-3.0",
+  "url": "https://github.com/xiaofeiyu0723/ExVR/releases/download/0.8.2.5/ExVR_0.8.2.5.zip",
+  "hash": "d537a03a2df41d42bdda5cc353bcfc33b411ed1335bc894aab0222959d5b08fa",
+  "extract_dir": "ExVR_0.8.2.5",
+  "shortcuts": [
+    [
+      "main.exe",
+      "ExVR"
+    ]
+  ],
+  "checkver": "github",
+  "autoupdate": {
+    "extract_dir": "ExVR_$version",
+    "url": "https://github.com/xiaofeiyu0723/ExVR/releases/download/$version/ExVR_$version.zip"
+  }
 }
