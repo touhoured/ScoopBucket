@@ -20,6 +20,10 @@
         ]
     },
     "env_add_path": ".",
+    "bin": [
+        "wsl.exe",
+        "wslc.exe"
+    ],
     "uninstaller": {
         "script": "if ($cmd -eq 'uninstall') { wsl --uninstall }"
     },
