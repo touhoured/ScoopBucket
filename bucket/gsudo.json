@@ -22,7 +22,6 @@
         }
     },
     "post_install": "try { & \"$dir\\gsudo.exe\" -k 2>&1 | Out-Null } catch { info $_.Exception.Message }",
-    "env_add_path": ".",
     "bin": [
         [
             "gsudo.exe",
