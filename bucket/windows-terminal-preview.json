@@ -1,0 +1,73 @@
+{
+    "version": "1.26.3133.0",
+    "description": "The new Windows Terminal, and the original Windows console host - all in the same place! (Preview version)",
+    "homepage": "https://github.com/microsoft/terminal",
+    "license": "MIT",
+    "notes": "Add Windows Terminal Preview as a context menu option by running `reg import \"$dir\\install-context.reg\"`",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/microsoft/terminal/releases/download/v1.26.3133.0/Microsoft.WindowsTerminalPreview_1.26.3133.0_x64.zip",
+            "hash": "22215ed79b5df4a2c5eeb2b674360e76b9396599d0a92ef82c739de1fcee7700"
+        },
+        "32bit": {
+            "url": "https://github.com/microsoft/terminal/releases/download/v1.26.3133.0/Microsoft.WindowsTerminalPreview_1.26.3133.0_x86.zip",
+            "hash": "89c5f497841305e4ecbafa95b6a8b694e774127b986b58133612fe98097d2eaf"
+        },
+        "arm64": {
+            "url": "https://github.com/microsoft/terminal/releases/download/v1.26.3133.0/Microsoft.WindowsTerminalPreview_1.26.3133.0_arm64.zip",
+            "hash": "1b85bbb1b4c0c89e0bb14c784e22f166733ba7988ff817d694bdd18ef31d018a"
+        }
+    },
+    "extract_dir": "terminal-1.26.3133.0",
+    "post_install": [
+        "'install-context', 'uninstall-context' | ForEach-Object {",
+        "    if (Test-Path \"$bucketsdir\\versions\\scripts\\windows-terminal-preview\\$_.reg\") {",
+        "        $wtPath = \"$dir\".Replace('\\', '\\\\')",
+        "        $content = (Get-Content \"$bucketsdir\\versions\\scripts\\windows-terminal-preview\\$_.reg\").Replace('$wt', $wtPath)",
+        "        if ($global) { $content = $content.Replace('HKEY_CURRENT_USER', 'HKEY_LOCAL_MACHINE') }",
+        "        Set-Content \"$dir\\$_.reg\" $content -Encoding Ascii -Force",
+        "    }",
+        "}",
+        "& reg import \"$dir\\install-context.reg\""
+    ],
+    "bin": [
+        [
+            "WindowsTerminal.exe",
+            "WindowsTerminalPreview"
+        ],
+        [
+            "wt.exe",
+            "wtp"
+        ],
+        "OpenConsole.exe"
+    ],
+    "shortcuts": [
+        [
+            "WindowsTerminal.exe",
+            "Windows Terminal Preview"
+        ]
+    ],
+    "persist": [
+        ".portable",
+        "settings"
+    ],
+    "pre_uninstall": "if ($cmd -eq 'uninstall') { reg import \"$dir\\uninstall-context.reg\" }",
+    "checkver": {
+        "github": "https://api.github.com/repos/microsoft/terminal/releases",
+        "jsonpath": "$[?(@.prerelease == true)].tag_name"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/microsoft/terminal/releases/download/v$version/Microsoft.WindowsTerminalPreview_$version_x64.zip"
+            },
+            "32bit": {
+                "url": "https://github.com/microsoft/terminal/releases/download/v$version/Microsoft.WindowsTerminalPreview_$version_x86.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/microsoft/terminal/releases/download/v$version/Microsoft.WindowsTerminalPreview_$version_arm64.zip"
+            }
+        },
+        "extract_dir": "terminal-$version"
+    }
+}
