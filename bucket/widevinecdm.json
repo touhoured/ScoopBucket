@@ -16,21 +16,21 @@
     "extract_to": "WidevineCdm",
     "checkver": {
         "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/main/toolkit/content/gmp-sources/widevinecdm.json",
-        "regex": "\"(?<x64>https://[^\"]+_(?<version>[\\d.]+)_win64_[^\"]+)\"\\s*,\\s*\"(?<arm64>https://[^\"]+)\"",
-        "jsonpath": "$.vendors['gmp-widevinecdm'].platforms['WINNT_x86_64-msvc','WINNT_aarch64-msvc-aarch64'].fileUrl",
+        "regex": "(?s)(?=.*?chrome_component/(?<x64>[^\"]+_(?<version>[\\d.]+)_win64_[^\"]+))(?=.*?chrome_component/(?<arm64>[^\"]+_win_arm64_[^\"]+))",
+        "jsonpath": "$.vendors.gmp-widevinecdm.platforms",
         "replace": "${version}"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "$matchX64#/widevine.7z",
+                "url": "https://edgedl.me.gvt1.com/edgedl/release2/chrome_component/$matchX64#/widevine.7z",
                 "hash": {
                     "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/main/toolkit/content/gmp-sources/widevinecdm.json",
                     "jsonpath": "$.vendors['gmp-widevinecdm'].platforms['WINNT_x86_64-msvc'].hashValue"
                 }
             },
             "arm64": {
-                "url": "$matchArm64#/widevine.7z",
+                "url": "https://edgedl.me.gvt1.com/edgedl/release2/chrome_component/$matchArm64#/widevine.7z",
                 "hash": {
                     "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/main/toolkit/content/gmp-sources/widevinecdm.json",
                     "jsonpath": "$.vendors['gmp-widevinecdm'].platforms['WINNT_aarch64-msvc-aarch64'].hashValue"
