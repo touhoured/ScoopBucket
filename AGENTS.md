@@ -1,2 +1,2 @@
-- Linux: leave line endings to `.gitattributes`.
+- Use CRLF in the working tree.
 - Manifests: follow [scoop](.agents/skills/scoop/SKILL.md).

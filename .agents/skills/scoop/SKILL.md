@@ -7,7 +7,7 @@ Example: `bucket/meka.json` · [Schema](schema.json) · [Field order](app-name.j
 
 Check: `./bin/checkver.ps1 -App <app>`. `-Update` applies newer versions; `-ForceUpdate` also rewrites unchanged versions.
 
-After edits (app name without `.json`):
+After edits (app name without `.json`), `formatjson.ps1` fixes line endings when it runs:
 
 ```powershell
 ./bin/reorder.ps1 -App <app>
