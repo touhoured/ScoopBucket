@@ -12,4 +12,5 @@ After edits (app name without `.json`):
 ```powershell
 ./bin/reorder.ps1 -App <app>
 ./bin/formatjson.ps1 -App <app>
+./bin/test.ps1
 ```
