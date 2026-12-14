@@ -3,7 +3,7 @@ name: scoop
 description: Create, update, or debug Scoop manifests.
 ---
 
-Example: `bucket/meka.json` · [Schema](https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json) · [Field order](https://github.com/ScoopInstaller/.github/blob/main/.github/CONTRIBUTING.md#for-scoop-buckets)
+Example: `bucket/meka.json` · [Schema](schema.json) · [Field order](app-name.json.template)
 
 Check: `./bin/checkver.ps1 -App <app>`. `-Update` applies newer versions; `-ForceUpdate` also rewrites unchanged versions.
 
