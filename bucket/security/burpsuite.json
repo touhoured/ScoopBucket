@@ -1,12 +1,12 @@
 {
-    "version": "2026.12.3",
+    "version": "2026.12.4",
     "description": "Web security testing toolkit",
     "homepage": "https://portswigger.net/burp/communitydownload",
     "license": "Freeware",
     "architecture": {
         "64bit": {
-            "url": "https://portswigger-cdn.net/burp/releases/download?product=desktop&version=2026.12.3&type=WindowsX64#/dl.exe",
-            "hash": "1ed5be070e6d60bb097a9a24a5c4d3a977d16ee11040279594e478c03e12faf7"
+            "url": "https://portswigger-cdn.net/burp/releases/download?product=desktop&version=2026.12.4&type=WindowsX64#/dl.exe",
+            "hash": "8403711d864e6fd73c61d3e4ab99c31bc3a1472ea0d9fdb424a9cff8877d23bb"
         }
     },
     "installer": {
