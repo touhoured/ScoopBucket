@@ -1,0 +1,25 @@
+{
+    "version": "2.2.1",
+    "description": "Disable PatchGuard and DSE, and fake Secure Boot, VBS/HVCI, and Kernel DMA Protection on x64 Windows.",
+    "homepage": "https://github.com/k4yt3x/EfiMirage",
+    "license": "GPL-3.0-only",
+    "notes": [
+        "EfiMirage is a UEFI loader and driver; Scoop only extracts the bundle. Copy Loader.efi and EfiMirageDxe.efi to your ESP and boot from it as described in https://github.com/k4yt3x/EfiMirage/blob/master/docs/usage.md.",
+        "After booting through EfiMirage, run 'EfiDSEFix.exe' from an elevated prompt to control DSE."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/k4yt3x/EfiMirage/releases/download/2.2.1/efimirage-x64.zip",
+            "hash": "1fe2a6101c5087227712b05e2d301eb356bdb6abe21ec3ee0b4dac8b16f30871"
+        }
+    },
+    "bin": "EfiDSEFix.exe",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/k4yt3x/EfiMirage/releases/download/$version/efimirage-x64.zip"
+            }
+        }
+    }
+}
