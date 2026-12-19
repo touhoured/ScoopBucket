@@ -1,15 +1,15 @@
 {
-    "version": "20261217-c418f6c",
+    "version": "20261219-f78ead7",
     "description": "Ladybird web browser (unofficial Windows alpha build).",
     "homepage": "https://github.com/ElRobaMichis/ladybird-browser-windows",
     "license": "BSD-2-Clause",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ElRobaMichis/ladybird-browser-windows/releases/download/nightly-20261217-c418f6c/ladybird-nightly-windows-x86_64-20261217-c418f6c.zip",
-            "hash": "96934c6fc091bd582b2b12abaac174b6ad6a417cefbbb866d5ce651f9dcfab9d"
+            "url": "https://github.com/ElRobaMichis/ladybird-browser-windows/releases/download/nightly-20261219-f78ead7/ladybird-nightly-windows-x86_64-20261219-f78ead7.zip",
+            "hash": "fa27c92d720dcc0898f3627da0ce25cd4147b71ad8c4b1853ef80b29bb4df000"
         }
     },
-    "extract_dir": "ladybird-nightly-windows-x86_64-20261217-c418f6c",
+    "extract_dir": "ladybird-nightly-windows-x86_64-20261219-f78ead7",
     "bin": [
         [
             "bin\\Ladybird.exe",
