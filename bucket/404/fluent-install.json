@@ -1,12 +1,12 @@
 {
-    "version": "3.1.8",
+    "version": "3.1.9",
     "description": "Fluent Design-based SteamTools library tool - unlock and add unowned games and DLCs to your Steam library with a modern UI, multi-language support, and China mirror acceleration",
     "homepage": "https://github.com/zhouchentao666/Fluent-Install",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/zhouchentao666/Fluent-Install/releases/download/3.1.8/FluentInstall-v3.1.8-amd64.zip",
-            "hash": "7a254a03b92850f55d28ecbaf13d5b11f26338f733fa112f6ff443a7c713860e",
+            "url": "https://github.com/zhouchentao666/Fluent-Install/releases/download/3.1.9/FluentInstall-v3.1.9-amd64.zip",
+            "hash": "b3ef45d2c4d0c4d434cccea1e88df597eaabc1f9305308a4115baa3927ed0a10",
             "shortcuts": [
                 [
                     "FluentInstall-amd64.exe",
@@ -15,8 +15,8 @@
             ]
         },
         "arm64": {
-            "url": "https://github.com/zhouchentao666/Fluent-Install/releases/download/3.1.8/FluentInstall-v3.1.8-arm64.zip",
-            "hash": "e997e9d5a86f8f068a5e9c49f03c803ac3da7b61a694f10ac4d6e3d5c0132393",
+            "url": "https://github.com/zhouchentao666/Fluent-Install/releases/download/3.1.9/FluentInstall-v3.1.9-arm64.zip",
+            "hash": "1741048caec84d4cbb26960c34e9435945bea8755f6fcf6f55e5a42b2c0c5a98",
             "shortcuts": [
                 [
                     "FluentInstall-arm64.exe",
