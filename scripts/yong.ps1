@@ -23,14 +23,11 @@ $request = @{
 }
 $directory = Invoke-RestMethod @request
 
-$archivePattern = '^yong-win-\d+\.\d+\.\d+-\d+\.7z$'
 $latestArchive = $directory.lb |
-    Where-Object wjm -Match $archivePattern |
+    Where-Object wjm -Like 'yong-win-*.7z' |
     Sort-Object sj -Descending |
     Select-Object -First 1
 
-$fileName = $latestArchive.wjm
 $server = $latestArchive.fwq.ToLower()
-$downloadTicket = $directory.ml.xzpz.Split(',')[0]
-$filePath = $latestArchive.pz
-"$fileName $server $downloadTicket $filePath"
+$ticket = $directory.ml.xzpz.Split(',')[0]
+"https://ys-$server.ysepan.com/v0/$spaceName/$ticket/$($latestArchive.pz)/$($latestArchive.wjm)"

@@ -16,9 +16,9 @@
     "checkver": {
         "url": "https://yongim.ysepan.com/",
         "script": "& (Join-Path (Split-Path $file) '..\\scripts\\yong.ps1')",
-        "regex": "^yong-win-(\\d+\\.\\d+\\.\\d+-\\d+)\\.7z (?<server>[a-z0-9]) (?<ticket>[\\w-]+) (?<path>[\\w-]+)$"
+        "regex": "^https://(?<path>ys-[a-z0-9]\\.ysepan\\.com/v0/yongim/[\\w-]+/[\\w-]+)/yong-win-(\\d+\\.\\d+\\.\\d+-\\d+)\\.7z$"
     },
     "autoupdate": {
-        "url": "https://ys-$matchServer.ysepan.com/v0/yongim/$matchTicket/$matchPath/yong-win-$version.7z#no-referer-like-sourceforge.net/yong.7z"
+        "url": "https://$matchPath/yong-win-$version.7z#no-referer-like-sourceforge.net/yong.7z"
     }
 }
