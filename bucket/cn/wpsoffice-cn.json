@@ -3,6 +3,10 @@
     "description": "Complete office suite",
     "homepage": "https://www.wps.cn/",
     "license": "Freeware",
+    "notes": "Recommended: run with Sandboxie Plus and choose a sandbox: sandman /box:__ask__ wps.exe",
+    "suggest": {
+        "Sandboxie Plus": "sandboxie-plus"
+    },
     "url": "https://official-package.wpscdn.cn/wps/download/WPS_Setup_30321.exe#/dl.7z",
     "hash": "72f900abeb2b4f7b07cb2a33384e0b18652ec558b8109cb6eba00195c8f1cd61",
     "pre_install": [
@@ -11,6 +15,12 @@
         "Remove-Item \"$dir\\*\" -Exclude 4.7z, 6.7z -Recurse",
         "Expand-7zipArchive \"$dir\\4.7z\" -Removal",
         "Expand-7zipArchive \"$dir\\6.7z\" -Removal"
+    ],
+    "bin": [
+        [
+            "office6\\wpsoffice.exe",
+            "wps"
+        ]
     ],
     "shortcuts": [
         [
