@@ -1,0 +1,44 @@
+{
+    "version": "4.2.1.57",
+    "description": "Free messaging and calling app by Tencent",
+    "homepage": "https://www.wechat.com/",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://www.wechat.com/en/service_terms.html"
+    },
+    "notes": "Recommended: run with Sandboxie Plus and choose a sandbox: sandman /box:__ask__ wechat.exe",
+    "suggest": {
+        "Sandboxie Plus": "sandboxie-plus"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://webcdn.m.qq.com/spcmgr/download/WeChatWin_4.2.1.57.exe#/dl.7z",
+            "hash": "ac3d723a8ca002cc042673b77981a3a3a5b902abcad202073a7060248529e158"
+        }
+    },
+    "pre_install": [
+        "Expand-7zipArchive \"$dir\\install.7z\" \"$dir\" -Removal",
+        "Remove-Item -LiteralPath \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall.exe\" -Recurse -Force"
+    ],
+    "bin": [
+        [
+            "Weixin.exe",
+            "wechat"
+        ]
+    ],
+    "checkver": {
+        "script": [
+            "$body = 'cmdid=3318&jprxReq[req][soft_id_list][]=11488'",
+            "$result = Invoke-RestMethod -Uri 'https://luban.m.qq.com/api/public/software-manager/softwareProxy' -Method Post -Body $body",
+            "$result.resp.soft_list[0].ver_name"
+        ],
+        "regex": "([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://webcdn.m.qq.com/spcmgr/download/WeChatWin_$version.exe#/dl.7z"
+            }
+        }
+    }
+}
