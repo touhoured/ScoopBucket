@@ -3,7 +3,7 @@
         "Windows package currently mirrors every entry in https://yong.dgod.net/sync/yong-win.xml.",
         "Files are downloaded individually and verified with the MD5 values from yong-win.xml, then moved into their original paths."
     ],
-    "version": "2026.8.28",
+    "version": "2026.12.20",
     "description": "Yong Input Method (永) for Windows.",
     "homepage": "https://yong.dgod.net/",
     "license": "Unknown",
@@ -31,17 +31,17 @@
         "https://yong.dgod.net/sync/yong-win/mb/yong.txt#/mb-yong.txt",
         "https://yong.dgod.net/sync/yong-win/mb/pypre.bin#/mb-pypre.bin",
         "https://yong.dgod.net/sync/yong-win/mb/pinyin.txt#/mb-pinyin.txt",
-        "https://yong.dgod.net/sync/yong-win/yong.exe#/yong.exe",
+        "https://yong.dgod.net/sync/yong-win/mb/pypre-zrm.bin#/mb-pypre-zrm.bin",
         "https://yong.dgod.net/sync/yong-win/libgbk.so#/libgbk.so"
     ],
     "hash": [
-        "md5:94904cd1118ca0188f509723a046009f",
-        "md5:4373da34c3d9ee30f7db60b3031511d3",
-        "md5:d2b42f30ae7e6fcbad7933df82805b01",
+        "md5:7b66203f18e3242615c5fdb4547ddcba",
+        "md5:b63ab0004da7e5d3e11c67d42f36afe6",
+        "md5:c954dcb9a98fe0b0edf7786faf422a76",
         "md5:a5a7f85daf0e82606581f4e8f889461c",
-        "md5:83b0ee2407a7294551a6034c61e04f88",
-        "md5:78368893a52b027a57db099ab4a948f3",
-        "md5:0dcf3cd1173ff45b181f00aac38aa884",
+        "md5:204f7b7490977cee276043448fdd523b",
+        "md5:835783c085f80e1ae33b224accff88ea",
+        "md5:ed2b55452149d7b64fa19cf9884e52f9",
         "md5:41cee5d698279a847040b27a904ccfde",
         "md5:4ab5aa49facd206edae7f256286dc7a3",
         "md5:118c66773d205848bd447bb30cb3141a",
@@ -55,10 +55,10 @@
         "md5:3fc1cceb485ebf0bb606d4cce593c22b",
         "md5:a45b48cb84d842a10f47470ea2139c07",
         "md5:c1f94f0bbf5a60682de2d46d6e76c67e",
-        "md5:0bae6fc7a6eb947a45fb79ff9b936139",
-        "md5:66f1671203d7032e3d961825c0a87252",
-        "md5:a33144501a5da89f381a65e4b633c48a",
-        "md5:c364050b15d9327a3968cfefa0a60e38",
+        "md5:73d62ff5a6f4cf7f9de5db9805e7d7cf",
+        "md5:3b21ad13a66701788103cf4facbceaa2",
+        "md5:5f03ba551cf21cc5404533524ed3b516",
+        "md5:d269cd7e8fcdfd2510be792856ab80b1",
         "md5:caceed46edb00866d31d52636ac3c9e3"
     ],
     "installer": {
@@ -82,15 +82,7 @@
             "    'mb-yong.txt' = 'mb\\yong.txt'",
             "    'mb-pypre.bin' = 'mb\\pypre.bin'",
             "    'mb-pinyin.txt' = 'mb\\pinyin.txt'",
-            "    'libl.dll' = 'libl.dll'",
-            "    'yong-config.exe' = 'yong-config.exe'",
-            "    'libcloud.so' = 'libcloud.so'",
-            "    'yong.chm' = 'yong.chm'",
-            "    'bihua.bin' = 'bihua.bin'",
-            "    'yong-vim.exe' = 'yong-vim.exe'",
-            "    'libmb.so' = 'libmb.so'",
-            "    'yong.exe' = 'yong.exe'",
-            "    'libgbk.so' = 'libgbk.so'",
+            "    'mb-pypre-zrm.bin' = 'mb\\pypre-zrm.bin'",
             "}",
             "foreach ($file in $files.GetEnumerator()) {",
             "    $target = Join-Path $dir $file.Value",
@@ -103,8 +95,44 @@
     "bin": "w64\\yong.exe",
     "persist": ".yong",
     "checkver": {
-        "url": "https://yong.dgod.net/sync/update.php?latest=1",
-        "regex": "(?m)^(\\d{4})年(\\d{1,2})月(\\d{1,2})日",
-        "replace": "$1.$2.$3"
+        "url": "https://yong.dgod.net/sync/yong-win.xml",
+        "script": [
+            "$latest = (([xml]$page).list.file | Measure-Object -Property mtime -Maximum).Maximum",
+            "[DateTimeOffset]::FromUnixTimeSeconds($latest).ToString('yyyy.M.d')"
+        ],
+        "regex": "(\\d{4}\\.\\d{1,2}\\.\\d{1,2})"
+    },
+    "autoupdate": {
+        "url": [
+            "https://yong.dgod.net/sync/yong-win/w64/libl.dll#/w64-libl.dll",
+            "https://yong.dgod.net/sync/yong-win/w64/yong-config.exe#/w64-yong-config.exe",
+            "https://yong.dgod.net/sync/yong-win/w64/libcloud.so#/w64-libcloud.so",
+            "https://yong.dgod.net/sync/yong-win/w64/yong-vim.exe#/w64-yong-vim.exe",
+            "https://yong.dgod.net/sync/yong-win/w64/libmb.so#/w64-libmb.so",
+            "https://yong.dgod.net/sync/yong-win/w64/libgbk.so#/w64-libgbk.so",
+            "https://yong.dgod.net/sync/yong-win/w64/yong.exe#/w64-yong.exe",
+            "https://yong.dgod.net/sync/yong-win/tsf/uninstall.bat#/tsf-uninstall.bat",
+            "https://yong.dgod.net/sync/yong-win/tsf/tsf-reg64.exe#/tsf-tsf-reg64.exe",
+            "https://yong.dgod.net/sync/yong-win/tsf/install.bat#/tsf-install.bat",
+            "https://yong.dgod.net/sync/yong-win/tsf/tsf-reg.exe#/tsf-tsf-reg.exe",
+            "https://yong.dgod.net/sync/yong-win/tsf/yong64.dll#/tsf-yong64.dll",
+            "https://yong.dgod.net/sync/yong-win/tsf/yong.dll#/tsf-yong.dll",
+            "https://yong.dgod.net/sync/yong-win/libl.dll#/libl.dll",
+            "https://yong.dgod.net/sync/yong-win/yong-config.exe#/yong-config.exe",
+            "https://yong.dgod.net/sync/yong-win/libcloud.so#/libcloud.so",
+            "https://yong.dgod.net/sync/yong-win/yong.chm#/yong.chm",
+            "https://yong.dgod.net/sync/yong-win/bihua.bin#/bihua.bin",
+            "https://yong.dgod.net/sync/yong-win/yong-vim.exe#/yong-vim.exe",
+            "https://yong.dgod.net/sync/yong-win/libmb.so#/libmb.so",
+            "https://yong.dgod.net/sync/yong-win/mb/yong.txt#/mb-yong.txt",
+            "https://yong.dgod.net/sync/yong-win/mb/pypre.bin#/mb-pypre.bin",
+            "https://yong.dgod.net/sync/yong-win/mb/pinyin.txt#/mb-pinyin.txt",
+            "https://yong.dgod.net/sync/yong-win/mb/pypre-zrm.bin#/mb-pypre-zrm.bin",
+            "https://yong.dgod.net/sync/yong-win/libgbk.so#/libgbk.so"
+        ],
+        "hash": {
+            "url": "https://yong.dgod.net/sync/yong-win.xml",
+            "xpath": "/list/file[concat('https://yong.dgod.net/sync/yong-win', @name)='$url']/@md5"
+        }
     }
 }
