@@ -16,12 +16,6 @@
         "Expand-7zipArchive \"$dir\\4.7z\" -Removal",
         "Expand-7zipArchive \"$dir\\6.7z\" -Removal"
     ],
-    "bin": [
-        [
-            "office6\\wpsoffice.exe",
-            "wps"
-        ]
-    ],
     "shortcuts": [
         [
             "office6\\wpsoffice.exe",

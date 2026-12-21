@@ -20,12 +20,6 @@
         "Expand-7zipArchive \"$dir\\install.7z\" \"$dir\" -Removal",
         "Remove-Item -LiteralPath \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall.exe\" -Recurse -Force"
     ],
-    "bin": [
-        [
-            "Weixin.exe",
-            "wechat"
-        ]
-    ],
     "shortcuts": [
         [
             "Weixin.exe",
