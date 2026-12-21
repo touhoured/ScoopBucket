@@ -1,0 +1,36 @@
+{
+    "version": "9.9.38.55723",
+    "description": "Tencent QQ messaging client for Windows built on the NT architecture.",
+    "homepage": "https://im.qq.com/pcqq/index.shtml",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://ti.qq.com/agreement/index.html"
+    },
+    "notes": "Recommended: run with Sandboxie Plus and choose a sandbox: sandman /box:__ask__ qq.exe",
+    "suggest": {
+        "Sandboxie Plus": "sandboxie-plus"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://webcdn.m.qq.com/spcmgr/download/QQ9.9.38.55723_guanjia_x64.exe#/dl.7z",
+            "hash": "082e42130764a3e405f6095a64754d86986b53b11b08413fdcf0039071e65f98"
+        }
+    },
+    "extract_dir": "Files",
+    "bin": "QQ.exe",
+    "checkver": {
+        "script": [
+            "$body = 'cmdid=3318&jprxReq[req][soft_id_list][]=35094'",
+            "$result = Invoke-RestMethod -Uri 'https://luban.m.qq.com/api/public/software-manager/softwareProxy' -Method Post -Body $body",
+            "$result.resp.soft_list[0].ver_name"
+        ],
+        "regex": "([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://webcdn.m.qq.com/spcmgr/download/QQ$version_guanjia_x64.exe#/dl.7z"
+            }
+        }
+    }
+}
