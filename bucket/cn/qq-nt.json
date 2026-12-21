@@ -6,7 +6,7 @@
         "identifier": "Proprietary",
         "url": "https://ti.qq.com/agreement/index.html"
     },
-    "notes": "Recommended: run with Sandboxie Plus and choose a sandbox: sandman /box:__ask__ qq.exe",
+    "notes": "Recommended: add a forced sandboxing rule in Sandboxie Plus before first launch.",
     "suggest": {
         "Sandboxie Plus": "sandboxie-plus"
     },
@@ -18,6 +18,12 @@
     },
     "extract_dir": "Files",
     "bin": "QQ.exe",
+    "shortcuts": [
+        [
+            "QQ.exe",
+            "QQ"
+        ]
+    ],
     "checkver": {
         "script": [
             "$body = 'cmdid=3318&jprxReq[req][soft_id_list][]=35094'",

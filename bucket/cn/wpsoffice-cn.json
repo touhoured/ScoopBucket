@@ -3,7 +3,7 @@
     "description": "Complete office suite",
     "homepage": "https://www.wps.cn/",
     "license": "Freeware",
-    "notes": "Recommended: run with Sandboxie Plus and choose a sandbox: sandman /box:__ask__ wps.exe",
+    "notes": "Recommended: add a forced sandboxing rule in Sandboxie Plus before first launch.",
     "suggest": {
         "Sandboxie Plus": "sandboxie-plus"
     },

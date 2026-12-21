@@ -6,7 +6,7 @@
         "identifier": "Proprietary",
         "url": "https://www.wechat.com/en/service_terms.html"
     },
-    "notes": "Recommended: run with Sandboxie Plus and choose a sandbox: sandman /box:__ask__ wechat.exe",
+    "notes": "Recommended: add a forced sandboxing rule in Sandboxie Plus before first launch.",
     "suggest": {
         "Sandboxie Plus": "sandboxie-plus"
     },
@@ -24,6 +24,12 @@
         [
             "Weixin.exe",
             "wechat"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "Weixin.exe",
+            "WeChat"
         ]
     ],
     "checkver": {
