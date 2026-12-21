@@ -11,7 +11,10 @@
             "yong"
         ]
     ],
-    "persist": ".yong",
+    "persist": [
+        ".yong",
+        "yong.ini"
+    ],
     "extract_dir": "yong",
     "checkver": {
         "url": "https://yongim.ysepan.com/",
