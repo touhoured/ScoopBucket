@@ -7,17 +7,23 @@
     "hash": "8c7772154608e637184c1097e7e2c82a96cbf331d82541f82072fb532928ee41",
     "installer": {
         "script": [
-            "$fonts = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
-            "Get-ChildItem $dir -Filter '*.ttc' | ForEach-Object {",
-            "    New-ItemProperty -Path $fonts -Name \"$($_.BaseName) (TrueType)\" -Value $_.FullName -Force | Out-Null",
-            "}"
+            "$fontKey = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
+            "$fontPath = \"$dir\\Sarasa-SuperTTC.ttc\"",
+            "Set-ItemProperty -Path $fontKey -Name 'Sarasa-SuperTTC (TrueType)' -Value $fontPath",
+            "",
+            "$userFonts = \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\"",
+            "New-Item -ItemType Directory -Path $userFonts -Force | Out-Null",
+            "New-Item -ItemType SymbolicLink -Path \"$userFonts\\Sarasa-SuperTTC.ttc\" -Target $fontPath | Out-Null"
         ]
     },
     "uninstaller": {
         "script": [
-            "$fonts = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
-            "Get-ChildItem $dir -Filter '*.ttc' | ForEach-Object {",
-            "    Remove-ItemProperty -Path $fonts -Name \"$($_.BaseName) (TrueType)\"",
+            "$fontKey = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
+            "Remove-ItemProperty -Path $fontKey -Name 'Sarasa-SuperTTC (TrueType)'",
+            "",
+            "$link = Get-Item -LiteralPath \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\Sarasa-SuperTTC.ttc\"",
+            "if ($link.Target -eq \"$dir\\Sarasa-SuperTTC.ttc\") {",
+            "    Remove-Item -LiteralPath $link.FullName",
             "}"
         ]
     },
