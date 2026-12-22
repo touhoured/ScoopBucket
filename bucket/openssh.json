@@ -5,7 +5,7 @@
     "license": "SSH-OpenSSH",
     "notes": [
         "Windows 10 or higher includes this build of OpenSSH in the system itself, hence it is recommended to use the system OpenSSH there.",
-        "Installation and removal of the sshd and ssh-agent services require administrator approval."
+        "Run Scoop as administrator to install, update or uninstall OpenSSH services."
     ],
     "architecture": {
         "64bit": {
@@ -25,7 +25,11 @@
         }
     },
     "installer": {
-        "script": "Invoke-ExternalCommand powershell.exe -RunAs -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', \"$dir\\install-sshd.ps1\")"
+        "script": [
+            "if (!(is_admin)) { abort \"$app requires admin rights to $cmd\" }",
+            "& \"$dir\\install-sshd.ps1\"",
+            "if (!$?) { abort \"install-sshd.ps1 failed\" }"
+        ]
     },
     "bin": [
         "scp.exe",
@@ -40,7 +44,11 @@
         "sshd.exe"
     ],
     "uninstaller": {
-        "script": "Invoke-ExternalCommand powershell.exe -RunAs -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', \"$dir\\uninstall-sshd.ps1\")"
+        "script": [
+            "if (!(is_admin)) { abort \"$app requires admin rights to $cmd\" }",
+            "& \"$dir\\uninstall-sshd.ps1\"",
+            "if (!$?) { abort \"uninstall-sshd.ps1 failed\" }"
+        ]
     },
     "checkver": {
         "github": "https://github.com/PowerShell/Win32-OpenSSH",
