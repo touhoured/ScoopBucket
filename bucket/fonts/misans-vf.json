@@ -1,0 +1,38 @@
+{
+    "version": "2025-07-14",
+    "description": "MiSans variable font by Xiaomi for Simplified Chinese.",
+    "homepage": "https://hyperos.mi.com/font/",
+    "license": "Freeware",
+    "url": "https://hyperos.mi.com/font-download/MiSans.zip",
+    "hash": "b6aa1fc827035922612df8edf36e5609bca1c5441e25cd57572204569b7b81d9",
+    "extract_dir": "MiSans\\可变字体",
+    "installer": {
+        "script": [
+            "$fontKey = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
+            "$fontPath = \"$dir\\MiSansVF.ttf\"",
+            "Set-ItemProperty -Path $fontKey -Name 'MiSansVF (TrueType)' -Value $fontPath",
+            "",
+            "$userFonts = \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\"",
+            "New-Item -ItemType Directory -Path $userFonts -Force",
+            "New-Item -ItemType SymbolicLink -Path \"$userFonts\\MiSansVF.ttf\" -Target $fontPath"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "$fontKey = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
+            "Remove-ItemProperty -Path $fontKey -Name 'MiSansVF (TrueType)'",
+            "",
+            "$link = Get-Item -LiteralPath \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\MiSansVF.ttf\"",
+            "if ($link.Target -eq \"$dir\\MiSansVF.ttf\") {",
+            "    Remove-Item -LiteralPath $link.FullName",
+            "}"
+        ]
+    },
+    "checkver": {
+        "script": "(Invoke-WebRequest $json.url -Method Head).BaseResponse.Content.Headers.LastModified.ToString('yyyy-MM-dd')",
+        "regex": "([\\d-]+)"
+    },
+    "autoupdate": {
+        "url": "https://hyperos.mi.com/font-download/MiSans.zip"
+    }
+}
