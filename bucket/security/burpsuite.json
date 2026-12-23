@@ -3,49 +3,53 @@
     "description": "Web security testing toolkit",
     "homepage": "https://portswigger.net/burp/communitydownload",
     "license": "Freeware",
+    "suggest": {
+        "Java 21+": "java/zulu-jdk"
+    },
     "architecture": {
         "64bit": {
-            "url": "https://portswigger-cdn.net/burp/releases/download?product=desktop&version=2026.12.4&type=WindowsX64#/dl.exe",
-            "hash": "8403711d864e6fd73c61d3e4ab99c31bc3a1472ea0d9fdb424a9cff8877d23bb"
+            "url": "https://portswigger-cdn.net/burp/releases/download?product=desktop&version=2026.12.4&type=Jar#/burpsuite.jar",
+            "hash": "52c8562165b23322092c1e670966a342f430e8131eec811bf90cd70530dac87c"
         }
     },
-    "installer": {
-        "script": [
-            "$varfile = \"$dir\\installer.varfile\"",
-            "@'",
-            "sys.fileAssociation.extensions$StringArray=",
-            "sys.fileAssociation.launchers$StringArray=",
-            "sys.programGroupDisabled$Boolean=true",
-            "'@ | Set-Content $varfile",
-            "$escaped_dir = $dir.Replace('\\', '\\\\')",
-            "Add-Content $varfile \"sys.installationDir=$escaped_dir\"",
-            "Invoke-ExternalCommand \"$dir\\$fname\" -ArgumentList @('-q', '-console', '-overwrite', '-varfile', \"$varfile\")",
-            "Remove-Item \"$varfile\"",
-            "for ($i=1; $i -le 5; $i++) { Remove-Item \"$dir\\$fname\" -ErrorAction SilentlyContinue; if ($?) { break } else { Start-Sleep -Seconds 1 } }"
-        ]
-    },
+    "pre_install": [
+        "Add-Type -AssemblyName System.IO.Compression.FileSystem",
+        "$jar = [IO.Compression.ZipFile]::Open(\"$dir\\burpsuite.jar\", 'Update')",
+        "try {",
+        "    $archives = $jar.Entries.Where({ $_.FullName -like 'chromium-*.zip' })",
+        "    $win64 = $archives.Where({ $_.Name -like 'chromium-win64-*.zip' })",
+        "    [IO.Compression.ZipFileExtensions]::ExtractToFile($win64[0], \"$dir\\chromium.zip\")",
+        "    [IO.Compression.ZipFile]::ExtractToDirectory(\"$dir\\chromium.zip\", \"$dir\\burpbrowser\")",
+        "    Remove-Item \"$dir\\chromium.zip\"",
+        "    $archives.ForEach({ $_.Delete() })",
+        "    $service = $jar.GetEntry('META-INF/services/net.portswigger.browser.chromium.ChromiumBinaryInstaller')",
+        "    $writer = [IO.StreamWriter]::new($service.Open())",
+        "    $writer.BaseStream.SetLength(0)",
+        "    $writer.WriteLine('net.portswigger.browser.chromium.installer.Install4JChromiumBinaryInstaller')",
+        "    $writer.Dispose()",
+        "    [IO.Compression.ZipFileExtensions]::ExtractToFile($jar.GetEntry('resources/Media/favicon.ico'), \"$dir\\burpsuite.ico\")",
+        "} finally {",
+        "    $jar.Dispose()",
+        "}",
+        "'@start \"\" javaw.exe -jar \"%~dp0burpsuite.jar\"' | Set-Content \"$dir\\burpsuite.cmd\" -Encoding ASCII"
+    ],
     "shortcuts": [
         [
-            "burpsuite.exe",
-            "Burp Suite"
+            "burpsuite.cmd",
+            "Burp Suite",
+            "",
+            "burpsuite.ico"
         ]
     ],
-    "uninstaller": {
-        "file": "uninstall.exe",
-        "args": [
-            "-q",
-            "-console"
-        ]
-    },
     "checkver": {
         "url": "https://portswigger.net/burp/releases/data",
-        "jsonpath": "$.ResultSet.Results.[?(@.buildCategory == 'desktop' && @.releaseChannels[0] == 'Stable' && @.builds[?(@.BuildCategoryPlatform == 'WindowsX64')])].version"
+        "jsonpath": "$.ResultSet.Results.[?(@.buildCategory == 'desktop' && @.releaseChannels[0] == 'Stable' && @.builds[?(@.BuildCategoryPlatform == 'Jar')])].version"
     },
     "autoupdate": {
-        "url": "https://portswigger-cdn.net/burp/releases/download?product=desktop&version=$version&type=WindowsX64#/dl.exe",
+        "url": "https://portswigger-cdn.net/burp/releases/download?product=desktop&version=$version&type=Jar#/burpsuite.jar",
         "hash": {
             "url": "https://portswigger.net/burp/releases/data",
-            "jsonpath": "$.ResultSet.Results.[?(@.version == '$version' && @.buildCategory == 'desktop' && @.releaseChannels[0] == 'Stable' && @.builds[?(@.BuildCategoryPlatform == 'WindowsX64')])].builds.[?(@.BuildCategoryPlatform == 'WindowsX64')].Sha256Checksum"
+            "jsonpath": "$.ResultSet.Results.[?(@.version == '$version' && @.buildCategory == 'desktop' && @.releaseChannels[0] == 'Stable' && @.builds[?(@.BuildCategoryPlatform == 'Jar')])].builds.[?(@.BuildCategoryPlatform == 'Jar')].Sha256Checksum"
         }
     }
 }
