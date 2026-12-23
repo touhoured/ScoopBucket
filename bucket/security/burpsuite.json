@@ -17,6 +17,7 @@
         "try {",
         "    $archives = $jar.Entries.Where({ $_.FullName -like 'chromium-*.zip' })",
         "    $win64 = $archives | Where-Object Name -like 'chromium-win64-*.zip'",
+        "    $chromium = [IO.Path]::GetFileNameWithoutExtension($win64.Name).Replace('chromium-win64-', '')",
         "    [IO.Compression.ZipFileExtensions]::ExtractToFile($win64, \"$dir\\chromium.zip\")",
         "    $archives.Delete()",
         "    [IO.Compression.ZipFileExtensions]::ExtractToFile($jar.GetEntry('resources/Media/favicon.ico'), \"$dir\\burpsuite.ico\")",
@@ -26,8 +27,9 @@
         "    $writer.Write(\"$pkg.installer.Install4JChromiumBinaryInstaller`n\")",
         "    $writer.Dispose()",
         "} finally { $jar.Dispose() }",
-        "Expand-ZipArchive \"$dir\\chromium.zip\" \"$dir\\burpbrowser\" -Removal",
-        "'@start \"\" javaw.exe -jar \"%~dp0burpsuite.jar\"' | Set-Content \"$dir\\burpsuite.cmd\" -Encoding ASCII"
+        "Expand-ZipArchive \"$dir\\chromium.zip\" \"$dir\\burpbrowser\\$chromium\" -Removal",
+        "ensure $persist_dir",
+        "'@start \"\" /d \"%~dp0\" javaw.exe -jar burpsuite.jar --data-dir=\"{0}\" %*' -f $persist_dir | Set-Content \"$dir\\burpsuite.cmd\" -Encoding ASCII"
     ],
     "shortcuts": [
         [
