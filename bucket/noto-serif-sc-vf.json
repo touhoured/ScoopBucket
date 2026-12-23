@@ -1,0 +1,37 @@
+{
+    "version": "2024-08-19",
+    "description": "Noto Serif SC variable font for Simplified Chinese.",
+    "homepage": "https://fonts.google.com/noto/specimen/Noto+Serif+SC",
+    "license": "OFL-1.1",
+    "url": "https://raw.githubusercontent.com/google/fonts/2e61f4355afd22b801791b0df176065082423b87/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf#/NotoSerifSC-VF.ttf",
+    "hash": "050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9",
+    "installer": {
+        "script": [
+            "$fontKey = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
+            "$fontPath = \"$dir\\NotoSerifSC-VF.ttf\"",
+            "Set-ItemProperty -Path $fontKey -Name 'NotoSerifSC-VF (TrueType)' -Value $fontPath",
+            "",
+            "$userFonts = \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\"",
+            "New-Item -ItemType Directory -Path $userFonts -Force",
+            "New-Item -ItemType SymbolicLink -Path \"$userFonts\\NotoSerifSC-VF.ttf\" -Target $fontPath"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "$fontKey = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
+            "Remove-ItemProperty -Path $fontKey -Name 'NotoSerifSC-VF (TrueType)'",
+            "",
+            "$link = Get-Item -LiteralPath \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\NotoSerifSC-VF.ttf\"",
+            "if ($link.Target -eq \"$dir\\NotoSerifSC-VF.ttf\") {",
+            "    Remove-Item -LiteralPath $link.FullName",
+            "}"
+        ]
+    },
+    "checkver": {
+        "url": "https://api.github.com/repos/google/fonts/commits?path=ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf&per_page=1",
+        "regex": "\"sha\":\\s*\"(?<sha>[a-f0-9]{40})\"[\\s\\S]*?\"date\":\\s*\"(?<version>[\\d-]+)T"
+    },
+    "autoupdate": {
+        "url": "https://raw.githubusercontent.com/google/fonts/$matchSha/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf#/NotoSerifSC-VF.ttf"
+    }
+}
