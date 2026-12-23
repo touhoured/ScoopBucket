@@ -9,10 +9,10 @@
             "hash": "36ce01f9eedbbe6842b7fb4bedc79d7d4f71983e8aceb6877b46a07b331c7e19"
         }
     },
-    "extract_dir": "DYNAMIC",
+    "extract_dir": "DYNAMIC\\SxS\\DYNAMIC\\bin",
+    "extract_to": "bin",
     "pre_install": [
-        "if (!(is_admin)) { throw \"$app requires admin rights to $cmd\" }",
-        "Move-Item \"$dir\\SxS\\DYNAMIC\\bin\" $dir"
+        "if (!(is_admin)) { throw \"$app requires admin rights to $cmd\" }"
     ],
     "post_install": [
         "if (!(Invoke-ExternalCommand regsvr32.exe -ArgumentList @('/s', \"$dir\\bin\\winfsp-x64.dll\"))) { throw 'WinFsp registration failed.' }",
