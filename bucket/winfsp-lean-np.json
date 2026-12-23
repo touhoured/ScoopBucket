@@ -15,7 +15,8 @@
         "script": [
             "if (!(is_admin)) { throw \"$app requires admin rights to $cmd\" }",
             "if (!(Invoke-ExternalCommand regsvr32.exe -ArgumentList @('/s', \"$dir\\bin\\winfsp-x64.dll\"))) { throw 'WinFsp registration failed.' }",
-            "[Microsoft.Win32.Registry]::SetValue('HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\WinFsp', 'InstallDir', $dir)"
+            "$hklm32 = [Microsoft.Win32.RegistryKey]::OpenBaseKey('LocalMachine', 'Registry32')",
+            "$hklm32.CreateSubKey('SOFTWARE\\WinFsp').SetValue('InstallDir', $dir)"
         ]
     },
     "uninstaller": {
@@ -23,7 +24,8 @@
             "if (!(is_admin)) { throw \"$app requires admin rights to $cmd\" }",
             "$proc = Start-Process regsvr32.exe -ArgumentList \"/s /u `\"$dir\\bin\\winfsp-x64.dll`\"\" -Wait -PassThru",
             "if ($proc.ExitCode -ne 0) { warn \"WinFsp unregistration failed (exit code $($proc.ExitCode)).\" }",
-            "Remove-ItemProperty 'HKLM:\\SOFTWARE\\WOW6432Node\\WinFsp' InstallDir"
+            "$hklm32 = [Microsoft.Win32.RegistryKey]::OpenBaseKey('LocalMachine', 'Registry32')",
+            "$hklm32.OpenSubKey('SOFTWARE\\WinFsp', $true).DeleteValue('InstallDir')"
         ]
     },
     "checkver": {
