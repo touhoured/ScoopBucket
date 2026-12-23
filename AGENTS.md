@@ -1,2 +1,3 @@
 - Use CRLF in the working tree.
+- Target PowerShell 7.4+.
 - Manifests: follow [scoop](.agents/skills/scoop/SKILL.md).

@@ -12,12 +12,9 @@ jobs:
   test:
     name: Test
     runs-on: windows-latest
-    strategy:
-      matrix:
-        shell: [powershell, pwsh]
     defaults:
       run:
-        shell: ${{ matrix.shell }}
+        shell: pwsh
     steps:
       - name: Checkout Bucket
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -35,7 +32,7 @@ jobs:
         uses: potatoqualitee/psmodulecache@ee5e9494714abf56f6efbfa51527b2aec5c761b8 # v6.2.1
         with:
           modules-to-cache: BuildHelpers, Pester
-          shell: ${{ matrix.shell }}
+          shell: pwsh
       - name: Run tests
         run: |
           $env:SCOOP_HOME="$(Resolve-Path '.\scoop_core')"
