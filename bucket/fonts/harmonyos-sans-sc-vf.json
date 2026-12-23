@@ -1,0 +1,38 @@
+{
+    "version": "2026.06.12",
+    "description": "HarmonyOS Sans variable font by Huawei for Simplified Chinese.",
+    "homepage": "https://developer.huawei.com/consumer/cn/design/resource/",
+    "license": "Freeware",
+    "url": "https://alliance-communityfile-drcn.dbankcdn.com/FileServer/getFile/cmtyManage/011/111/111/0000000000011111111.20260611171743.77886644144213121813005934094365:50001231000000:2800:0CCF575ADA0FCAD85EE25909C15C402A40FA94ABCCFEFC5BD37061A6B94239FF.zip#/HarmonyOS-Sans.zip",
+    "hash": "2d129ad1b7f8193b9b7be54d126d79b6d02170dd166422bea18d84b2ce55a2aa",
+    "extract_dir": "HarmonyOS Sans",
+    "installer": {
+        "script": [
+            "$fontKey = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
+            "$fontPath = \"$dir\\HarmonyOS_Sans_SC.ttf\"",
+            "Set-ItemProperty -Path $fontKey -Name 'HarmonyOS_Sans_SC (TrueType)' -Value $fontPath",
+            "",
+            "$userFonts = \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\"",
+            "New-Item -ItemType Directory -Path $userFonts -Force",
+            "New-Item -ItemType SymbolicLink -Path \"$userFonts\\HarmonyOS_Sans_SC.ttf\" -Target $fontPath"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "$fontKey = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
+            "Remove-ItemProperty -Path $fontKey -Name 'HarmonyOS_Sans_SC (TrueType)'",
+            "",
+            "$link = Get-Item -LiteralPath \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\HarmonyOS_Sans_SC.ttf\"",
+            "if ($link.Target -eq \"$dir\\HarmonyOS_Sans_SC.ttf\") {",
+            "    Remove-Item -LiteralPath $link.FullName",
+            "}"
+        ]
+    },
+    "checkver": {
+        "url": "https://aur.archlinux.org/cgit/aur.git/plain/PKGBUILD?h=ttf-harmonyos-sans",
+        "regex": "pkgver=([\\d.]+)[\\s\\S]*?/111/(?<asset>[\\d.:A-F]+\\.zip)"
+    },
+    "autoupdate": {
+        "url": "https://alliance-communityfile-drcn.dbankcdn.com/FileServer/getFile/cmtyManage/011/111/111/$matchAsset#/HarmonyOS-Sans.zip"
+    }
+}
