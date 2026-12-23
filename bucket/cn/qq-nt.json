@@ -8,7 +8,7 @@
     },
     "notes": "Recommended: add a forced sandboxing rule in Sandboxie Plus before first launch.",
     "suggest": {
-        "Sandboxie Plus": "sandboxie-plus"
+        "Sandboxie Plus": "sandboxie-plus-np"
     },
     "architecture": {
         "64bit": {

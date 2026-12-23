@@ -5,7 +5,7 @@
     "license": "Freeware",
     "notes": "Recommended: add a forced sandboxing rule in Sandboxie Plus before first launch.",
     "suggest": {
-        "Sandboxie Plus": "sandboxie-plus"
+        "Sandboxie Plus": "sandboxie-plus-np"
     },
     "url": "https://official-package.wpscdn.cn/wps/download/WPS_Setup_30321.exe#/dl.7z",
     "hash": "72f900abeb2b4f7b07cb2a33384e0b18652ec558b8109cb6eba00195c8f1cd61",
