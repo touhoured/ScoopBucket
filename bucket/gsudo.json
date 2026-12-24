@@ -21,7 +21,7 @@
             "extract_dir": "arm64"
         }
     },
-    "post_install": "try { & \"$dir\\gsudo.exe\" -k 2>&1 | Out-Null } catch { info $_.Exception.Message }",
+    "post_install": "try { & \"$dir\\gsudo.exe\" -k } catch { info $_.Exception.Message }",
     "bin": [
         [
             "gsudo.exe",

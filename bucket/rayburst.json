@@ -13,7 +13,7 @@
             "hash": "d5da16caa276190a7e397ac6a343e27336534743783c4f89c1ba06afa4c84455"
         }
     },
-    "pre_install": "Remove-Item \"$dir\\`$*\", \"$dir\\Uninst*\" -Force -Recurse -ErrorAction Ignore",
+    "pre_install": "Remove-Item \"$dir\\`$*\", \"$dir\\Uninst*\" -Recurse",
     "bin": "aria2-next.exe",
     "shortcuts": [
         [

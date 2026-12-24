@@ -9,8 +9,8 @@
             "installer": {
                 "script": [
                     "# 64-bit files before 32-bit",
-                    "Expand-7zipArchive -Path \"$dir\\$fname\" -Overwrite Skip -Removal | Out-Null",
-                    "Invoke-ExternalCommand \"$dir\\WeaselSetup.exe\" -ArgumentList '/s'"
+                    "Expand-7zipArchive \"$dir\\$fname\" -Overwrite Skip -Removal",
+                    "(Start-Process \"$dir\\WeaselSetup.exe\" /s -PassThru).WaitForExit()"
                 ]
             }
         },
@@ -18,8 +18,8 @@
             "installer": {
                 "script": [
                     "# 32-bit files after 64-bit",
-                    "Expand-7zipArchive -Path \"$dir\\$fname\" -Overwrite All -Removal | Out-Null",
-                    "Invoke-ExternalCommand \"$dir\\WeaselSetup.exe\" -ArgumentList '/s'"
+                    "Expand-7zipArchive \"$dir\\$fname\" -Overwrite All -Removal",
+                    "(Start-Process \"$dir\\WeaselSetup.exe\" /s -PassThru).WaitForExit()"
                 ]
             }
         }
@@ -32,8 +32,8 @@
     ],
     "persist": "user",
     "pre_uninstall": [
-        "Invoke-ExternalCommand \"$dir\\WeaselServer.exe\" -ArgumentList '/quit'",
-        "Invoke-ExternalCommand \"$dir\\WeaselSetup.exe\" -ArgumentList '/u'"
+        "Start-Process \"$dir\\WeaselServer.exe\" /quit -Wait",
+        "Start-Process \"$dir\\WeaselSetup.exe\" /u -Wait"
     ],
     "checkver": {
         "github": "https://github.com/rime/weasel"

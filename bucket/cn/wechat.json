@@ -17,8 +17,8 @@
         }
     },
     "pre_install": [
-        "Expand-7zipArchive \"$dir\\install.7z\" \"$dir\" -Removal",
-        "Remove-Item -LiteralPath \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall.exe\" -Recurse -Force"
+        "Expand-7zipArchive \"$dir\\install.7z\" -Removal",
+        "Remove-Item -LiteralPath \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall.exe\" -Recurse"
     ],
     "shortcuts": [
         [
