@@ -1,13 +1,13 @@
 {
-    "version": "1.2.1",
+    "version": "1.2.2",
     "description": "PingFang SF variable font with mainland Chinese glyphs and SF Pro Latin. For personal, non-commercial study only.",
     "homepage": "https://github.com/Juwan-Hwang/PingFang-SF",
     "license": {
         "identifier": "Proprietary",
         "url": "https://github.com/Juwan-Hwang/PingFang-SF/blob/main/NOTICE.md"
     },
-    "url": "https://github.com/Juwan-Hwang/PingFang-SF/releases/download/v1.2.1/PingFang-SF-SC-Medium.ttf",
-    "hash": "dfdf9c67aebb768545a1548d2f162b67387f0193bf572749972c6c71a6388590",
+    "url": "https://github.com/Juwan-Hwang/PingFang-SF/releases/download/v1.2.2/PingFang-SF-SC-Medium.ttf",
+    "hash": "5c8b4febac99a562ba65d6fd0ff13d39ce0f1cb2dc4e7d3c070f3c6bd4335975",
     "installer": {
         "script": [
             "$fontKey = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
