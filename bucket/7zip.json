@@ -6,10 +6,6 @@
         "identifier": "BSD-2-Clause, BSD-3-Clause, LGPL-2.1-or-later",
         "url": "https://www.7-zip.org/license.txt"
     },
-    "notes": [
-        "If an error occurs while attempting to delete files during uninstallation, run the following command and then retry:",
-        "Stop-Process -Name 'explorer'"
-    ],
     "architecture": {
         "64bit": {
             "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.msi",
@@ -27,7 +23,7 @@
             "pre_install": [
                 "$7zr = Join-Path $env:TMP '7zr.exe'",
                 "Invoke-WebRequest -Uri \"https://github.com/ip7z/7zip/releases/download/$version/7zr.exe\" -OutFile $7zr",
-                "Invoke-ExternalCommand $7zr @('x', \"$dir\\$fname\", \"-o$dir\", '-y')",
+                "& $7zr x \"$dir\\$fname\" \"-o$dir\" -y",
                 "Remove-Item \"$dir\\Uninstall.exe\", \"$dir\\*-arm64.exe\"",
                 "Start-Sleep -Milliseconds 500",
                 "Remove-Item $7zr -ErrorAction SilentlyContinue"
