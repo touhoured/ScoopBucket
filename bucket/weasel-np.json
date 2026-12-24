@@ -9,7 +9,7 @@
             "installer": {
                 "script": [
                     "# 64-bit files before 32-bit",
-                    "Expand-7zipArchive -Path \"$dir\\$fname\" -Overwrite Skip -Removal | Out-Null",
+                    "Expand-7zipArchive -Path \"$dir\\$fname\" -Overwrite Skip -Removal",
                     "Invoke-ExternalCommand \"$dir\\WeaselSetup.exe\" -ArgumentList '/s'"
                 ]
             }
@@ -18,7 +18,7 @@
             "installer": {
                 "script": [
                     "# 32-bit files after 64-bit",
-                    "Expand-7zipArchive -Path \"$dir\\$fname\" -Overwrite All -Removal | Out-Null",
+                    "Expand-7zipArchive -Path \"$dir\\$fname\" -Overwrite All -Removal",
                     "Invoke-ExternalCommand \"$dir\\WeaselSetup.exe\" -ArgumentList '/s'"
                 ]
             }

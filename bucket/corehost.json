@@ -18,7 +18,7 @@
         "$corehostClsid = '{47A3A1A0-2D3C-4F5E-8B1A-9C3D4E5F6A7B}'",
         "$serverKey = \"HKCU:\\Software\\Classes\\CLSID\\$corehostClsid\\LocalServer32\"",
         "",
-        "$null = New-Item $serverKey -Force",
+        "New-Item $serverKey -Force",
         "Set-ItemProperty $serverKey -Name '(Default)' -Value \"$dir\\corehost.exe\"",
         "",
         "Set-ItemProperty 'HKCU:\\Console\\%%Startup' -Name DelegationConsole -Value $corehostClsid"

@@ -20,15 +20,16 @@
     },
     "extract_dir": "terminal-1.26.3552.0",
     "post_install": [
+        "$wtPath = $dir.Replace('\\', '\\\\')",
         "'install-context', 'uninstall-context' | ForEach-Object {",
-        "    if (Test-Path \"$bucketsdir\\versions\\scripts\\windows-terminal-preview\\$_.reg\") {",
-        "        $wtPath = \"$dir\".Replace('\\', '\\\\')",
-        "        $content = (Get-Content \"$bucketsdir\\versions\\scripts\\windows-terminal-preview\\$_.reg\").Replace('$wt', $wtPath)",
+        "    $template = \"$bucketsdir\\versions\\scripts\\windows-terminal-preview\\$_.reg\"",
+        "    if (Test-Path $template) {",
+        "        $content = (Get-Content $template).Replace('$wt', $wtPath)",
         "        if ($global) { $content = $content.Replace('HKEY_CURRENT_USER', 'HKEY_LOCAL_MACHINE') }",
-        "        Set-Content \"$dir\\$_.reg\" $content -Encoding Ascii -Force",
+        "        Set-Content \"$dir\\$_.reg\" $content -Encoding Unicode -Force",
         "    }",
         "}",
-        "& reg import \"$dir\\install-context.reg\""
+        "reg import \"$dir\\install-context.reg\""
     ],
     "bin": [
         [

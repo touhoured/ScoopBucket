@@ -10,18 +10,14 @@
     "hash": "01c5fafaa6cbc677bf31090fdfc19aa6ed0720c8c4748098f34fd49315847b9c",
     "innosetup": true,
     "pre_install": [
-        "if (installed systeminformer-nightly) {",
-        "    if ($architecture -eq '64bit') {",
-        "        Copy-Item -Path \"$(scoop prefix systeminformer-nightly)\\ksidyn.*\" -Destination \"$dir\\AMD64\\\" -Force",
-        "    }",
-        "    if ($architecture -eq 'arm64') {",
-        "        Copy-Item -Path \"$(scoop prefix systeminformer-nightly)\\ksidyn.*\" -Destination \"$dir\\ARM64\\\" -Force",
-        "    }",
+        "$arch = @{ '64bit' = 'AMD64'; arm64 = 'ARM64' }[$architecture]",
+        "if ($arch -and (installed systeminformer-nightly)) {",
+        "    Copy-Item \"$(scoop prefix systeminformer-nightly)\\ksidyn.*\" \"$dir\\$arch\\\" -Force",
         "}",
         "if (Test-Path \"$persist_dir\\TaskExplorer.ini\") {",
         "    Copy-Item \"$persist_dir\\TaskExplorer.ini\" \"$dir\\TaskExplorer.ini\"",
         "} else {",
-        "    New-Item \"$dir\\TaskExplorer.ini\" | Out-Null",
+        "    New-Item \"$dir\\TaskExplorer.ini\"",
         "}"
     ],
     "shortcuts": [

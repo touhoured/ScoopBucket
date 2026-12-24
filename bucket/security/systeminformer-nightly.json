@@ -22,11 +22,11 @@
         "    if (Test-Path \"$persist_dir\\$_\") {",
         "        Copy-Item \"$persist_dir\\$_\" \"$dir\\$_\"",
         "    } else {",
-        "        Set-Content \"$dir\\$_\" -Value \"{}\" | Out-Null",
+        "        Set-Content \"$dir\\$_\" '{}'",
         "    }",
         "}",
         "if (-not (Test-Path \"$persist_dir\\scan.db\")) {",
-        "    New-Item \"$dir\\scan.db\" | Out-Null",
+        "    New-Item \"$dir\\scan.db\"",
         "}"
     ],
     "bin": "peview.exe",

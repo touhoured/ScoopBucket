@@ -72,7 +72,7 @@
             "    $FileName = $Response.SelectSingleNode('//package').GetAttribute('name')",
             "    $ArchURLs[$Arch] = \"$($Matches['URL'])/$FileName\"",
             "}",
-            "Write-Output \"$Version,$($ArchURLs['x64']),$($ArchURLs['x86']),$($ArchURLs['arm64'])\""
+            "\"$Version,$($ArchURLs['x64']),$($ArchURLs['x86']),$($ArchURLs['arm64'])\""
         ],
         "regex": "(?<version>[\\d.]+),(?<archx64>[^,]+),(?<archx86>[^,]+),(?<archarm64>[^,]+)"
     },

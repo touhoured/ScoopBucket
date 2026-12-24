@@ -21,7 +21,7 @@
         }
     },
     "installer": {
-        "script": "Get-ChildItem \"$dir\" '*.msix' | Select-Object -ExpandProperty Fullname | Expand-7zipArchive -DestinationPath \"$dir\" -Removal"
+        "script": "Get-ChildItem $dir -Filter '*.msix' | ForEach-Object FullName | Expand-7zipArchive -DestinationPath $dir -Removal"
     },
     "bin": [
         [

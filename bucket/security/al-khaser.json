@@ -8,7 +8,7 @@
             "url": "https://github.com/ayoubfaouzi/al-khaser/releases/download/v1.1.0/al-khaser_x64.7z#/dl.7z_",
             "hash": "c38383b12b378e50d0a82b65290a9244c2bf5867ff1ab7fcfac6d399ae820b2e",
             "pre_install": [
-                "7z x \"$dir\\$fname\" -p\"yug69gG89T98HGUY8y\" $('-o' + $dir) | Out-Null",
+                "7z x \"$dir\\$fname\" -p\"yug69gG89T98HGUY8y\" \"-o$dir\"",
                 "Remove-Item $dir\\$fname"
             ],
             "bin": [
@@ -22,7 +22,7 @@
             "url": "https://github.com/ayoubfaouzi/al-khaser/releases/download/v1.1.0/al-khaser_x86.7z#/dl.7z_",
             "hash": "bc44d193ab2dcaa197a805cfd847347715aab4eb378658b9df9e6620fd64e7e0",
             "pre_install": [
-                "7z x \"$dir\\$fname\" -p\"yug69gG89T98HGUY8y\" $('-o' + $dir) | Out-Null",
+                "7z x \"$dir\\$fname\" -p\"yug69gG89T98HGUY8y\" \"-o$dir\"",
                 "Remove-Item $dir\\$fname"
             ],
             "bin": [
