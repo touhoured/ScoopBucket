@@ -2,7 +2,7 @@ $spaceName = 'yongim'
 $spaceUrl = "https://$spaceName.ysepan.com"
 $windowsDirectoryId = 448795
 
-$page = Invoke-WebRequest $spaceUrl -UseBasicParsing -UserAgent 'curl' -SessionVariable session
+$page = Invoke-WebRequest $spaceUrl -UserAgent 'curl' -SessionVariable session
 $verificationToken = [regex]::Match($page.Content, 'data-verification-token="([^"]+)"').Groups[1].Value
 
 $directoryQuery = @{
@@ -25,8 +25,7 @@ $directory = Invoke-RestMethod @request
 
 $latestArchive = $directory.lb |
     Where-Object wjm -Like 'yong-win-*.7z' |
-    Sort-Object sj -Descending |
-    Select-Object -First 1
+    Sort-Object sj -Descending -Top 1
 
 $server = $latestArchive.fwq.ToLower()
 $ticket = $directory.ml.xzpz.Split(',')[0]

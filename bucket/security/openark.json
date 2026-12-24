@@ -26,7 +26,7 @@
             "$build = $json.appbd",
             "$hash64 = $json.apphash64",
             "$hash32 = $json.apphash32",
-            "Write-Output \"$version $build $hash64 $hash32\""
+            "\"$version $build $hash64 $hash32\""
         ],
         "regex": "(?<version>[\\d.]+) (?<build>\\d+) (?<hash64>[\\w]+) (?<hash32>[\\w]+)"
     },
