@@ -21,7 +21,7 @@
         "    } | ConvertTo-Json | Set-Content \"$persist_dir\\Config\\PixPinConfig.json\"",
         "}",
         "if (-not (Test-Path \"$persist_dir\\LocalStorage.data\")) {",
-        "    Set-Content -Path \"$persist_dir\\LocalStorage.data\" -Value @('[General]', 'IsFirstRun=false')",
+        "    Set-Content \"$persist_dir\\LocalStorage.data\" '[General]', 'IsFirstRun=false'",
         "}"
     ],
     "shortcuts": [

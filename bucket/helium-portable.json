@@ -22,9 +22,9 @@
     "pre_install": [
         "ensure \"$persist_dir\\cache\"",
         "ensure \"$persist_dir\\data\"",
-        "Copy-Item -Path \"$(scoop prefix chrome-plus)\\*\" -Destination \"$dir\" -Recurse",
+        "Copy-Item \"$(scoop prefix chrome-plus)\\*\" $dir -Recurse",
         "if (installed widevinecdm) {",
-        "    Copy-Item \"$(scoop prefix widevinecdm)\\WidevineCdm\" -Destination $dir -Recurse -Force",
+        "    Copy-Item \"$(scoop prefix widevinecdm)\\WidevineCdm\" $dir -Recurse",
         "}"
     ],
     "bin": [

@@ -9,19 +9,13 @@
     "notes": "At least Windows 10 build 17763 is required to use WinDbg.",
     "url": "https://windbg.download.prss.microsoft.com/dbazure/prod/1-2612-1001-0/windbg.msixbundle#/dl.7z",
     "hash": "79e3f24d34d2858a06da383e99c8ef79b13d1c869fbbfd5812821bd7962cf63b",
-    "architecture": {
-        "64bit": {
-            "pre_install": "Get-ChildItem \"$dir\" -Exclude '*x64.msix' | Remove-Item -Force -Recurse"
-        },
-        "32bit": {
-            "pre_install": "Get-ChildItem \"$dir\" -Exclude '*x86.msix' | Remove-Item -Force -Recurse"
-        },
-        "arm64": {
-            "pre_install": "Get-ChildItem \"$dir\" -Exclude '*arm64.msix' | Remove-Item -Force -Recurse"
-        }
-    },
+    "extract_to": "bundle",
     "installer": {
-        "script": "Get-ChildItem $dir -Filter '*.msix' | ForEach-Object FullName | Expand-7zipArchive -DestinationPath $dir -Removal"
+        "script": [
+            "$arch = @{ '64bit' = 'x64'; '32bit' = 'x86'; 'arm64' = 'arm64' }[$architecture]",
+            "Expand-7zipArchive (Get-Item \"$dir\\bundle\\*$arch.msix\").FullName $dir",
+            "Remove-Item \"$dir\\bundle\" -Recurse"
+        ]
     },
     "bin": [
         [

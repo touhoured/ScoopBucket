@@ -23,7 +23,7 @@
     "pre_uninstall": [
         "ensure $persist_dir",
         "Copy-Item \"$dir\\MajorPrivacy.ini\" \"$persist_dir\\MajorPrivacy.ini\"",
-        "$agent = Join-Path $dir 'PrivacyAgent.exe'",
+        "$agent = \"$dir\\PrivacyAgent.exe\"",
         "if (Test-Path $agent) {",
         "    & $agent -remove || abort 'Failed to remove PrivacyAgent service'",
         "}"

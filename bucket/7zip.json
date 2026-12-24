@@ -21,7 +21,7 @@
             "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-arm64.exe",
             "hash": "036a00d478ef81f4b4b85fb37b0f934d558341f3f51aa7d36d2a26454740e625",
             "pre_install": [
-                "$7zr = Join-Path $env:TMP '7zr.exe'",
+                "$7zr = \"$env:TMP\\7zr.exe\"",
                 "Invoke-WebRequest -Uri \"https://github.com/ip7z/7zip/releases/download/$version/7zr.exe\" -OutFile $7zr",
                 "& $7zr x \"$dir\\$fname\" \"-o$dir\" -y",
                 "Remove-Item \"$dir\\Uninstall.exe\", \"$dir\\*-arm64.exe\"",

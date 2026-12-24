@@ -10,7 +10,7 @@
     "url": "https://official-package.wpscdn.cn/wps/download/WPS_Setup_30321.exe#/dl.7z",
     "hash": "72f900abeb2b4f7b07cb2a33384e0b18652ec558b8109cb6eba00195c8f1cd61",
     "pre_install": [
-        "Move-Item \"$dir\\`$_11_\\`$EXEFILE\" \"$dir\"",
+        "Move-Item \"$dir\\`$_11_\\`$EXEFILE\" $dir",
         "Expand-7zipArchive \"$dir\\`$EXEFILE\" -Switches '-t#'",
         "Remove-Item \"$dir\\*\" -Exclude 4.7z, 6.7z -Recurse",
         "Expand-7zipArchive \"$dir\\4.7z\" -Removal",

@@ -12,15 +12,15 @@
     "pre_install": [
         "Remove-Item \"$dir\\`$PLUGINSDIR\" -Force -Recurse",
         "if (!(Test-Path \"$dir\\opensteamtool.toml\")) {",
-        "    New-Item \"$dir\\opensteamtool.toml\" -Type File",
+        "    New-Item \"$dir\\opensteamtool.toml\"",
         "}"
     ],
     "post_install": [
         "$src = \"$scoopdir\\apps\\opensteamtool\\current\"",
         "if (Test-Path $src) {",
-        "    Copy-Item \"$src\\dwmapi.dll\" $dir -Force",
-        "    Copy-Item \"$src\\xinput1_4.dll\" $dir -Force",
-        "    Copy-Item \"$src\\OpenSteamTool.dll\" $dir -Force",
+        "    Copy-Item \"$src\\dwmapi.dll\" $dir",
+        "    Copy-Item \"$src\\xinput1_4.dll\" $dir",
+        "    Copy-Item \"$src\\OpenSteamTool.dll\" $dir",
         "}"
     ],
     "shortcuts": [

@@ -12,7 +12,7 @@
     "pre_install": [
         "$arch = @{ '64bit' = 'AMD64'; arm64 = 'ARM64' }[$architecture]",
         "if ($arch -and (installed systeminformer-nightly)) {",
-        "    Copy-Item \"$(scoop prefix systeminformer-nightly)\\ksidyn.*\" \"$dir\\$arch\\\" -Force",
+        "    Copy-Item \"$(scoop prefix systeminformer-nightly)\\ksidyn.*\" \"$dir\\$arch\\\"",
         "}",
         "if (Test-Path \"$persist_dir\\TaskExplorer.ini\") {",
         "    Copy-Item \"$persist_dir\\TaskExplorer.ini\" \"$dir\\TaskExplorer.ini\"",

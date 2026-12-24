@@ -12,9 +12,9 @@
     "post_install": [
         "$steamDir = \"$scoopdir\\apps\\steam-opensteamtool\\current\"",
         "if (Test-Path $steamDir) {",
-        "    Copy-Item \"$dir\\dwmapi.dll\" $steamDir -Force",
-        "    Copy-Item \"$dir\\xinput1_4.dll\" $steamDir -Force",
-        "    Copy-Item \"$dir\\OpenSteamTool.dll\" $steamDir -Force",
+        "    Copy-Item \"$dir\\dwmapi.dll\" $steamDir",
+        "    Copy-Item \"$dir\\xinput1_4.dll\" $steamDir",
+        "    Copy-Item \"$dir\\OpenSteamTool.dll\" $steamDir",
         "}"
     ],
     "checkver": "github",

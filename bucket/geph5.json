@@ -25,7 +25,7 @@
         ]
     ],
     "pre_uninstall": [
-        "if (Get-Service -Name 'GephManager' -ErrorAction SilentlyContinue) {",
+        "if (Get-Service GephManager -ErrorAction SilentlyContinue) {",
         "    Start-Process \"$dir\\geph5.exe\" unregister-manager -Verb RunAs -WindowStyle Hidden -Wait",
         "}"
     ],

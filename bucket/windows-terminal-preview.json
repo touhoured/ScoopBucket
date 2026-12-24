@@ -26,7 +26,7 @@
         "    if (Test-Path $template) {",
         "        $content = (Get-Content $template).Replace('$wt', $wtPath)",
         "        if ($global) { $content = $content.Replace('HKEY_CURRENT_USER', 'HKEY_LOCAL_MACHINE') }",
-        "        Set-Content \"$dir\\$_.reg\" $content -Encoding Unicode -Force",
+        "        Set-Content \"$dir\\$_.reg\" $content -Encoding Unicode",
         "    }",
         "}",
         "reg import \"$dir\\install-context.reg\""

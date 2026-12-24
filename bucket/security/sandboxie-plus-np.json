@@ -58,7 +58,7 @@
     "pre_uninstall": [
         "ensure $persist_dir",
         "Copy-Item \"$dir\\Sandboxie-Plus.ini\" \"$persist_dir\\Sandboxie-Plus.ini\"",
-        "$services = Get-Service -Name 'SbieSvc','SbieDrv' -ErrorAction SilentlyContinue",
+        "$services = Get-Service SbieSvc, SbieDrv -ErrorAction SilentlyContinue",
         "if ($services) {",
         "    $running = $services | Where-Object { $_.Status -eq 'Running' }",
         "    if ($running) {",
