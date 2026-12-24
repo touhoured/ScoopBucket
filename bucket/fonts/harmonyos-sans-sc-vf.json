@@ -10,17 +10,16 @@
         "script": [
             "$fontKey = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
             "$fontPath = \"$dir\\HarmonyOS_Sans_SC.ttf\"",
-            "Set-ItemProperty -Path $fontKey -Name 'HarmonyOS_Sans_SC (TrueType)' -Value $fontPath",
+            "Set-ItemProperty $fontKey 'HarmonyOS_Sans_SC (TrueType)' $fontPath",
             "",
-            "$userFonts = \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\"",
-            "New-Item -ItemType Directory -Path $userFonts -Force",
-            "New-Item -ItemType SymbolicLink -Path \"$userFonts\\HarmonyOS_Sans_SC.ttf\" -Target $fontPath"
+            "$userFonts = ensure \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\"",
+            "New-Item \"$userFonts\\HarmonyOS_Sans_SC.ttf\" -ItemType SymbolicLink -Target $fontPath"
         ]
     },
     "uninstaller": {
         "script": [
             "$fontKey = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
-            "Remove-ItemProperty -Path $fontKey -Name 'HarmonyOS_Sans_SC (TrueType)'",
+            "Remove-ItemProperty $fontKey 'HarmonyOS_Sans_SC (TrueType)'",
             "",
             "$link = Get-Item -LiteralPath \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\HarmonyOS_Sans_SC.ttf\"",
             "if ($link.Target -eq \"$dir\\HarmonyOS_Sans_SC.ttf\") {",

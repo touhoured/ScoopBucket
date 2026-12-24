@@ -1,0 +1,40 @@
+{
+    "version": "1.2.1",
+    "description": "PingFang SF variable font with mainland Chinese glyphs and SF Pro Latin. For personal, non-commercial study only.",
+    "homepage": "https://github.com/Juwan-Hwang/PingFang-SF",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://github.com/Juwan-Hwang/PingFang-SF/blob/main/NOTICE.md"
+    },
+    "url": "https://github.com/Juwan-Hwang/PingFang-SF/releases/download/v1.2.1/PingFang-SF-SC-Medium.ttf",
+    "hash": "dfdf9c67aebb768545a1548d2f162b67387f0193bf572749972c6c71a6388590",
+    "installer": {
+        "script": [
+            "$fontKey = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
+            "$userFonts = ensure \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\"",
+            "",
+            "foreach ($font in Get-ChildItem -LiteralPath $dir -Filter '*.ttf' -File) {",
+            "    New-Item $userFonts -ItemType SymbolicLink -Name $font.Name -Target $font.FullName",
+            "    Set-ItemProperty $fontKey \"$($font.BaseName) (TrueType)\" $font.FullName",
+            "}"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "$fontKey = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
+            "$userFonts = \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\"",
+            "",
+            "foreach ($font in Get-ChildItem -LiteralPath $dir -Filter '*.ttf' -File) {",
+            "    Remove-ItemProperty $fontKey \"$($font.BaseName) (TrueType)\"",
+            "    $link = Get-Item -LiteralPath \"$userFonts\\$($font.Name)\"",
+            "    if ($link.Target -eq $font.FullName) {",
+            "        Remove-Item -LiteralPath $link.FullName",
+            "    }",
+            "}"
+        ]
+    },
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/Juwan-Hwang/PingFang-SF/releases/download/v$version/PingFang-SF-SC-Medium.ttf"
+    }
+}

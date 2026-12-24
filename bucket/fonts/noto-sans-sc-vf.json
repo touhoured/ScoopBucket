@@ -9,17 +9,16 @@
         "script": [
             "$fontKey = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
             "$fontPath = \"$dir\\NotoSansSC-VF.ttf\"",
-            "Set-ItemProperty -Path $fontKey -Name 'NotoSansSC-VF (TrueType)' -Value $fontPath",
+            "Set-ItemProperty $fontKey 'NotoSansSC-VF (TrueType)' $fontPath",
             "",
-            "$userFonts = \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\"",
-            "New-Item -ItemType Directory -Path $userFonts -Force",
-            "New-Item -ItemType SymbolicLink -Path \"$userFonts\\NotoSansSC-VF.ttf\" -Target $fontPath"
+            "$userFonts = ensure \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\"",
+            "New-Item \"$userFonts\\NotoSansSC-VF.ttf\" -ItemType SymbolicLink -Target $fontPath"
         ]
     },
     "uninstaller": {
         "script": [
             "$fontKey = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
-            "Remove-ItemProperty -Path $fontKey -Name 'NotoSansSC-VF (TrueType)'",
+            "Remove-ItemProperty $fontKey 'NotoSansSC-VF (TrueType)'",
             "",
             "$link = Get-Item -LiteralPath \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\NotoSansSC-VF.ttf\"",
             "if ($link.Target -eq \"$dir\\NotoSansSC-VF.ttf\") {",

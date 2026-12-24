@@ -8,11 +8,11 @@
     "installer": {
         "script": [
             "$fontKey = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
-            "$userFonts = New-Item -ItemType Directory -Path \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\" -Force",
+            "$userFonts = ensure \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\"",
             "",
             "foreach ($font in Get-ChildItem -LiteralPath $dir -Filter '*.ttf' -File) {",
-            "    New-Item -ItemType SymbolicLink -Path $userFonts -Name $font.Name -Target $font.FullName",
-            "    Set-ItemProperty -Path $fontKey -Name \"$($font.BaseName) (TrueType)\" -Value $font.FullName",
+            "    New-Item $userFonts -ItemType SymbolicLink -Name $font.Name -Target $font.FullName",
+            "    Set-ItemProperty $fontKey \"$($font.BaseName) (TrueType)\" $font.FullName",
             "}"
         ]
     },
@@ -22,7 +22,7 @@
             "$userFonts = \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\"",
             "",
             "foreach ($font in Get-ChildItem -LiteralPath $dir -Filter '*.ttf' -File) {",
-            "    Remove-ItemProperty -Path $fontKey -Name \"$($font.BaseName) (TrueType)\"",
+            "    Remove-ItemProperty $fontKey \"$($font.BaseName) (TrueType)\"",
             "    $link = Get-Item -LiteralPath \"$userFonts\\$($font.Name)\"",
             "    if ($link.Target -eq $font.FullName) {",
             "        Remove-Item -LiteralPath $link.FullName",

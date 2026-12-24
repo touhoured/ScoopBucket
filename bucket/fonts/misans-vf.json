@@ -10,17 +10,16 @@
         "script": [
             "$fontKey = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
             "$fontPath = \"$dir\\MiSansVF.ttf\"",
-            "Set-ItemProperty -Path $fontKey -Name 'MiSansVF (TrueType)' -Value $fontPath",
+            "Set-ItemProperty $fontKey 'MiSansVF (TrueType)' $fontPath",
             "",
-            "$userFonts = \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\"",
-            "New-Item -ItemType Directory -Path $userFonts -Force",
-            "New-Item -ItemType SymbolicLink -Path \"$userFonts\\MiSansVF.ttf\" -Target $fontPath"
+            "$userFonts = ensure \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\"",
+            "New-Item \"$userFonts\\MiSansVF.ttf\" -ItemType SymbolicLink -Target $fontPath"
         ]
     },
     "uninstaller": {
         "script": [
             "$fontKey = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
-            "Remove-ItemProperty -Path $fontKey -Name 'MiSansVF (TrueType)'",
+            "Remove-ItemProperty $fontKey 'MiSansVF (TrueType)'",
             "",
             "$link = Get-Item -LiteralPath \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\MiSansVF.ttf\"",
             "if ($link.Target -eq \"$dir\\MiSansVF.ttf\") {",
