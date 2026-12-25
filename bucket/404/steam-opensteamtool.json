@@ -16,8 +16,8 @@
         "}"
     ],
     "post_install": [
-        "$src = \"$scoopdir\\apps\\opensteamtool\\current\"",
-        "if (Test-Path $src) {",
+        "if (installed opensteamtool) {",
+        "    $src = scoop prefix opensteamtool",
         "    Copy-Item \"$src\\dwmapi.dll\" $dir",
         "    Copy-Item \"$src\\xinput1_4.dll\" $dir",
         "    Copy-Item \"$src\\OpenSteamTool.dll\" $dir",
