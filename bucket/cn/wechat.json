@@ -1,5 +1,5 @@
 {
-    "version": "4.2.1.57",
+    "version": "4.2.2.13",
     "description": "Free messaging and calling app by Tencent",
     "homepage": "https://www.wechat.com/",
     "license": {
@@ -12,8 +12,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://webcdn.m.qq.com/spcmgr/download/WeChatWin_4.2.1.57.exe#/dl.7z",
-            "hash": "ac3d723a8ca002cc042673b77981a3a3a5b902abcad202073a7060248529e158"
+            "url": "https://webcdn.m.qq.com/spcmgr/download/WeChatWin_4.2.2.13.exe#/dl.7z",
+            "hash": "b844de4f3a13c3bca14b5946fac657c91cc4a2bfaa7f61fa227cfd9e28bb58e3"
         }
     },
     "pre_install": [
