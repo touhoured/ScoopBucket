@@ -32,7 +32,7 @@
         "name": "gsudoModule"
     },
     "checkver": {
-        "github": "https://github.com/gerardog/gsudo"
+        "github": "gerardog/gsudo"
     },
     "autoupdate": {
         "url": "https://github.com/gerardog/gsudo/releases/download/v$version/gsudo.portable.zip",

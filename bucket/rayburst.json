@@ -22,7 +22,7 @@
         ]
     ],
     "checkver": {
-        "github": "https://github.com/AnInsomniacy/rayburst"
+        "github": "AnInsomniacy/rayburst"
     },
     "autoupdate": {
         "architecture": {

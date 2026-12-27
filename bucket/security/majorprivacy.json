@@ -29,7 +29,7 @@
         "}"
     ],
     "checkver": {
-        "github": "https://github.com/xanasoft/MajorPrivacy"
+        "github": "xanasoft/MajorPrivacy"
     },
     "autoupdate": {
         "url": "https://github.com/xanasoft/MajorPrivacy/releases/download/v$version/MajorPrivacy-v$version.exe"

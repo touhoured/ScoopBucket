@@ -31,7 +31,7 @@
         "Style"
     ],
     "checkver": {
-        "github": "https://github.com/KSwordDEV/KSword",
+        "github": "KSwordDEV/KSword",
         "regex": "([\\w.-]+)"
     },
     "autoupdate": {

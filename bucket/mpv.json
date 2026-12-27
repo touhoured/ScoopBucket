@@ -30,7 +30,7 @@
         "script": "if ($cmd -eq 'uninstall') { '' | & \"$dir\\mpv-unregister.bat\" }"
     },
     "checkver": {
-        "github": "https://github.com/mpv-player/mpv"
+        "github": "mpv-player/mpv"
     },
     "autoupdate": {
         "architecture": {

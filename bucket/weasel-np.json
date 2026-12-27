@@ -36,7 +36,7 @@
         "Start-Process \"$dir\\WeaselSetup.exe\" /u -Wait"
     ],
     "checkver": {
-        "github": "https://github.com/rime/weasel"
+        "github": "rime/weasel"
     },
     "autoupdate": {
         "url": "https://github.com/rime/weasel/releases/download/$matchHead/weasel-$version-installer.exe"

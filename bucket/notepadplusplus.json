@@ -67,7 +67,7 @@
         ]
     },
     "checkver": {
-        "github": "https://github.com/notepad-plus-plus/notepad-plus-plus"
+        "github": "notepad-plus-plus/notepad-plus-plus"
     },
     "autoupdate": {
         "architecture": {

@@ -62,7 +62,7 @@
         "script": "if ($cmd -eq 'uninstall') { reg import \"$dir\\uninstall-context.reg\" }"
     },
     "checkver": {
-        "github": "https://github.com/ip7z/7zip"
+        "github": "ip7z/7zip"
     },
     "autoupdate": {
         "architecture": {
