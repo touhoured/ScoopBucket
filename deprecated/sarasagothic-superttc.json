@@ -12,8 +12,8 @@
             "Set-ItemProperty -Path $fontKey -Name 'Sarasa-SuperTTC (TrueType)' -Value $fontPath",
             "",
             "$userFonts = \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\"",
-            "New-Item -ItemType Directory -Path $userFonts -Force | Out-Null",
-            "New-Item -ItemType SymbolicLink -Path \"$userFonts\\Sarasa-SuperTTC.ttc\" -Target $fontPath | Out-Null"
+            "New-Item -ItemType Directory -Path $userFonts -Force",
+            "New-Item -ItemType SymbolicLink -Path \"$userFonts\\Sarasa-SuperTTC.ttc\" -Target $fontPath"
         ]
     },
     "uninstaller": {

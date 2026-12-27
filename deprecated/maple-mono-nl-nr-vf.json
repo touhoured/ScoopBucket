@@ -1,0 +1,44 @@
+{
+    "version": "8.0-beta.4",
+    "description": "Maple Mono NL NR variable programming font with narrow spacing and no ligatures.",
+    "homepage": "https://github.com/subframe7536/maple-font",
+    "license": "OFL-1.1",
+    "url": "https://github.com/subframe7536/maple-font/releases/download/v8.0-beta.4/MapleMonoNLNR-VF.zip",
+    "hash": "f07f05a6da17b6ca8de4a96e0933b4b3e33d133293f1a04bd289bb3370a4111c",
+    "installer": {
+        "script": [
+            "$fontKey = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
+            "$userFonts = ensure \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\"",
+            "$folder = (New-Object -ComObject Shell.Application).NameSpace($dir)",
+            "",
+            "foreach ($font in Get-ChildItem -LiteralPath $dir -Filter '*.ttf' -File) {",
+            "    $title = $folder.ParseName($font.Name).ExtendedProperty('System.Title')",
+            "    New-Item $userFonts -ItemType SymbolicLink -Name $font.Name -Target $font.FullName",
+            "    Set-ItemProperty $fontKey -Name \"$title (TrueType)\" -Value $font.FullName",
+            "}"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "$fontKey = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
+            "$userFonts = \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\"",
+            "$folder = (New-Object -ComObject Shell.Application).NameSpace($dir)",
+            "",
+            "foreach ($font in Get-ChildItem -LiteralPath $dir -Filter '*.ttf' -File) {",
+            "    $title = $folder.ParseName($font.Name).ExtendedProperty('System.Title')",
+            "    Remove-ItemProperty $fontKey -Name \"$title (TrueType)\"",
+            "    $link = Get-Item -LiteralPath \"$userFonts\\$($font.Name)\"",
+            "    if ($link.Target -eq $font.FullName) {",
+            "        Remove-Item -LiteralPath $link.FullName",
+            "    }",
+            "}"
+        ]
+    },
+    "checkver": {
+        "url": "https://github.com/subframe7536/maple-font/releases",
+        "regex": "/releases/tag/v([^\"]+)\""
+    },
+    "autoupdate": {
+        "url": "https://github.com/subframe7536/maple-font/releases/download/v$version/MapleMonoNLNR-VF.zip"
+    }
+}

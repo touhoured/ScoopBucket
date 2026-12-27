@@ -1,0 +1,44 @@
+{
+    "version": "8.0-beta.4",
+    "description": "Maple Mono SL variable programming font with slim spacing.",
+    "homepage": "https://github.com/subframe7536/maple-font",
+    "license": "OFL-1.1",
+    "url": "https://github.com/subframe7536/maple-font/releases/download/v8.0-beta.4/MapleMonoSL-VF.zip",
+    "hash": "5b9b73be3be6f6cdb78e246d03a96f57b54beb313f044c2ceb05e60559c4282c",
+    "installer": {
+        "script": [
+            "$fontKey = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
+            "$userFonts = ensure \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\"",
+            "$folder = (New-Object -ComObject Shell.Application).NameSpace($dir)",
+            "",
+            "foreach ($font in Get-ChildItem -LiteralPath $dir -Filter '*.ttf' -File) {",
+            "    $title = $folder.ParseName($font.Name).ExtendedProperty('System.Title')",
+            "    New-Item $userFonts -ItemType SymbolicLink -Name $font.Name -Target $font.FullName",
+            "    Set-ItemProperty $fontKey -Name \"$title (TrueType)\" -Value $font.FullName",
+            "}"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "$fontKey = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
+            "$userFonts = \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\"",
+            "$folder = (New-Object -ComObject Shell.Application).NameSpace($dir)",
+            "",
+            "foreach ($font in Get-ChildItem -LiteralPath $dir -Filter '*.ttf' -File) {",
+            "    $title = $folder.ParseName($font.Name).ExtendedProperty('System.Title')",
+            "    Remove-ItemProperty $fontKey -Name \"$title (TrueType)\"",
+            "    $link = Get-Item -LiteralPath \"$userFonts\\$($font.Name)\"",
+            "    if ($link.Target -eq $font.FullName) {",
+            "        Remove-Item -LiteralPath $link.FullName",
+            "    }",
+            "}"
+        ]
+    },
+    "checkver": {
+        "url": "https://github.com/subframe7536/maple-font/releases",
+        "regex": "/releases/tag/v([^\"]+)\""
+    },
+    "autoupdate": {
+        "url": "https://github.com/subframe7536/maple-font/releases/download/v$version/MapleMonoSL-VF.zip"
+    }
+}
