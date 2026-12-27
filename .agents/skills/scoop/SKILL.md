@@ -5,7 +5,8 @@ description: Create, update, or debug Scoop manifests and PowerShell scripts in 
 
 - With `no_junction: true`, use `$dir` or `scoop prefix <app>`, never `apps/<app>/current`.
 - In `env_set`, use `env!:NAME` for a shim override or `env?:NAME` for a default. Keep plain names for variables needed outside the shim.
-- Follow [style](STYLE.md), [schema](schema.json), and [field order](app-name.json.template).
+- Follow [style](STYLE.md) and [field order](app-name.json.template).
+- Use the local manifest schema at `$env:SCOOP_HOME/schema.json`. If `SCOOP_HOME` is unset, use `Join-Path (scoop prefix scoop) schema.json`.
 
 Set `$app` to the manifest name without `.json`.
 
