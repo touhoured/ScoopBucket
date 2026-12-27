@@ -1,24 +1,26 @@
 ---
 name: scoop
-description: Create, update, or debug Scoop manifests.
+description: Create, update, or debug Scoop manifests and PowerShell scripts in this bucket.
 ---
 
-This bucket assumes `no_junction: true`, so `current` does not exist.
+- With `no_junction: true`, use `$dir` or `scoop prefix <app>`, never `apps/<app>/current`.
+- In `env_set`, use `env!:NAME` for a shim override or `env?:NAME` for a default. Keep plain names for variables needed outside the shim.
+- Follow [style](STYLE.md), [schema](schema.json), and [field order](app-name.json.template).
 
-Example: `bucket/meka.json` · [Schema](schema.json) · [Field order](app-name.json.template)
+Set `$app` to the manifest name without `.json`.
 
-After edits (app name without `.json`), `formatjson.ps1` fixes line endings when it runs:
+- `./bin/checkhashes.ps1 -App $app -Update` can fill in hashes automatically.
+- Omit `autoupdate.hash` when GitHub provides asset digests.
+- When GitHub tags differ from asset versions, match `$.assets[*].browser_download_url` on `/releases/latest`. Capture the tag as `version` and the filename version separately (e.g. `$matchBase` in `piliplus-portable`).
+- Test changed update rules with `./bin/checkver.ps1 -App $app -ForceUpdate`. Review the version, URLs, and hashes.
+
+After manifest edits:
 
 ```powershell
-# Check
-./bin/checkver.ps1 -App <app>
-./bin/checkurls.ps1 -App <app>
-./bin/checkhashes.ps1 -App <app>
-
-# Format
-./bin/reorder.ps1 -App <app>
-./bin/formatjson.ps1 -App <app>
-
-# Test
+./bin/checkver.ps1 -App $app
+./bin/checkurls.ps1 -App $app
+./bin/checkhashes.ps1 -App $app
+./bin/reorder.ps1 -App $app
+./bin/formatjson.ps1 -App $app
 ./bin/test.ps1
 ```
