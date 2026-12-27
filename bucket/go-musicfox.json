@@ -12,7 +12,7 @@
     },
     "post_install": "ensure $persist_dir",
     "env_set": {
-        "MUSICFOX_ROOT": "$persist_dir\\data"
+        "env!:MUSICFOX_ROOT": "$persist_dir\\data"
     },
     "bin": "musicfox.exe",
     "checkver": "github",
