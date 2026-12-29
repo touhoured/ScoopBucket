@@ -1,5 +1,5 @@
 {
-    "version": "2.2.1",
+    "version": "2.2.2",
     "description": "Disable PatchGuard and DSE, and fake Secure Boot, VBS/HVCI, and Kernel DMA Protection on x64 Windows.",
     "homepage": "https://github.com/k4yt3x/EfiMirage",
     "license": "GPL-3.0-only",
@@ -9,8 +9,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/k4yt3x/EfiMirage/releases/download/2.2.1/efimirage-x64.zip",
-            "hash": "1fe2a6101c5087227712b05e2d301eb356bdb6abe21ec3ee0b4dac8b16f30871"
+            "url": "https://github.com/k4yt3x/EfiMirage/releases/download/2.2.2/efimirage-x64.zip",
+            "hash": "bb3a3f279474c2e4a5e5a8120b7491f5a3dfca3ba5f29aec4d227716f9063dcb"
         }
     },
     "bin": "EfiDSEFix.exe",
