@@ -2,7 +2,8 @@
 
 ## 2026-12-31
 
-- **Added** `windows-sdk` with standalone Windows SDK tools, headers and libraries. Its tool shims use `WindowsSdkDir` and `WindowsSDKVersion` to locate the installed SDK.
+- **Added** `msvc` and `windows-sdk`. Install both for Windows development. Run tools directly, or open **Developer PowerShell for MSVC** or dot-source `. "$(scoop prefix msvc)\vcvars.ps1"` for the full shell environment. Reinstall both packages if migrating from the standalone bucket; the `msvc` and `windows-sdk` command wrappers are no longer provided.
+- **Scoop features** Native tool shims expand `%WindowsSdkDir%` and `%WindowsSDKVersion%` at launch. The SDK publishes these two variables; tool `PATH`, `INCLUDE` and `LIB` changes stay in the tool process or activated shell.
 - **Added** `ladybird` for official Windows x64 alpha releases. The Scoop shim and shortcut use `persist\ladybird` as the profile directory. Launching the executable directly uses the default profile.
 - **Deprecated** `ladybird-nightly`. Install `ladybird` separately. Existing profiles are not migrated automatically.
 

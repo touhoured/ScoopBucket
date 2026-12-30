@@ -1,0 +1,131 @@
+{
+    "version": "14.52.37032",
+    "description": "Microsoft Visual C++ compiler, linker, headers and libraries",
+    "homepage": "https://learn.microsoft.com/cpp/",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://go.microsoft.com/fwlink/?LinkId=2327714"
+    },
+    "notes": "Install windows-sdk for Windows headers and libraries. Open Developer PowerShell for MSVC or run . \"$(scoop prefix msvc)\\vcvars.ps1\".",
+    "architecture": {
+        "64bit": {
+            "url": [
+                "https://download.visualstudio.microsoft.com/download/pr/46b417e6-7d6b-4378-ac91-3797f9bff50f/0386d1aee8fe2a6800220cae6a2d3b68a2e658557b5ac53dd7bf86eee8044605/Microsoft.VC.14.52.Tools.HostX64.TargetX64.base.vsix#/tools.zip",
+                "https://download.visualstudio.microsoft.com/download/pr/46b417e6-7d6b-4378-ac91-3797f9bff50f/653d33eb66df4e71e3bcaedfa00ac0de0e1934b0c2a17ed87e3ad99568c49b59/Microsoft.VC.14.52.Tools.HostX64.TargetX64.Res.base.enu.vsix#/resources.zip",
+                "https://download.visualstudio.microsoft.com/download/pr/aad09a18-fd5d-45d3-91e5-9fc87e932d9f/97fac068e1b7d84d2596394523ffd13f4d93878f7313361d39bbf7579a803fe4/Microsoft.VC.14.52.CRT.Headers.base.vsix#/headers.zip",
+                "https://download.visualstudio.microsoft.com/download/pr/aad09a18-fd5d-45d3-91e5-9fc87e932d9f/6e94791c63d5bd58f1495e2e0ab6c37756f1b06fc9400ef72c729ea0661413d3/Microsoft.VC.14.52.CRT.x64.Desktop.base.vsix#/desktop.zip",
+                "https://download.visualstudio.microsoft.com/download/pr/aad09a18-fd5d-45d3-91e5-9fc87e932d9f/b42af543b1261f0fce5b88fb9fe876c1e3d7579cf768f37cbd676aa571942a07/Microsoft.VC.14.52.CRT.x64.Store.base.vsix#/store.zip"
+            ],
+            "hash": [
+                "0386d1aee8fe2a6800220cae6a2d3b68a2e658557b5ac53dd7bf86eee8044605",
+                "653d33eb66df4e71e3bcaedfa00ac0de0e1934b0c2a17ed87e3ad99568c49b59",
+                "97fac068e1b7d84d2596394523ffd13f4d93878f7313361d39bbf7579a803fe4",
+                "6e94791c63d5bd58f1495e2e0ab6c37756f1b06fc9400ef72c729ea0661413d3",
+                "b42af543b1261f0fce5b88fb9fe876c1e3d7579cf768f37cbd676aa571942a07"
+            ],
+            "extract_dir": [
+                "Contents",
+                "Contents",
+                "Contents",
+                "Contents",
+                "Contents"
+            ],
+            "env_set": {
+                "env!:PATH": "$dir\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64;%WindowsSdkDir%bin\\%WindowsSDKVersion%x64;%PATH%",
+                "env!:INCLUDE": "$dir\\VC\\Tools\\MSVC\\14.52.37025\\include;%WindowsSdkDir%Include\\%WindowsSDKVersion%ucrt;%WindowsSdkDir%Include\\%WindowsSDKVersion%shared;%WindowsSdkDir%Include\\%WindowsSDKVersion%um;%WindowsSdkDir%Include\\%WindowsSDKVersion%winrt;%WindowsSdkDir%Include\\%WindowsSDKVersion%cppwinrt",
+                "env!:LIB": "$dir\\VC\\Tools\\MSVC\\14.52.37025\\lib\\x64;%WindowsSdkDir%Lib\\%WindowsSDKVersion%ucrt\\x64;%WindowsSdkDir%Lib\\%WindowsSDKVersion%um\\x64"
+            },
+            "bin": [
+                "VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\cl.exe",
+                "VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+                "VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\lib.exe",
+                "VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\nmake.exe",
+                "VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\dumpbin.exe",
+                "VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\editbin.exe"
+            ]
+        },
+        "32bit": {
+            "url": [
+                "https://download.visualstudio.microsoft.com/download/pr/46b417e6-7d6b-4378-ac91-3797f9bff50f/639c5eb196f301f3d5fa29beb49e33a352a1f8b89682bf03f1ea9759164cc282/Microsoft.VC.14.52.Tools.HostX86.TargetX86.base.vsix#/tools.zip",
+                "https://download.visualstudio.microsoft.com/download/pr/46b417e6-7d6b-4378-ac91-3797f9bff50f/fe89f41db9fc0b512cc51281cfd242f340f1d110ebd57589d32eaf34d956a7dd/Microsoft.VC.14.52.Tools.HostX86.TargetX86.Res.base.enu.vsix#/resources.zip",
+                "https://download.visualstudio.microsoft.com/download/pr/aad09a18-fd5d-45d3-91e5-9fc87e932d9f/97fac068e1b7d84d2596394523ffd13f4d93878f7313361d39bbf7579a803fe4/Microsoft.VC.14.52.CRT.Headers.base.vsix#/headers.zip",
+                "https://download.visualstudio.microsoft.com/download/pr/aad09a18-fd5d-45d3-91e5-9fc87e932d9f/c76a9b83081cbba779df5b27dd7f93b57a97ccd7bf31a2e1994d7841fdb49e4b/Microsoft.VC.14.52.CRT.x86.Desktop.base.vsix#/desktop.zip",
+                "https://download.visualstudio.microsoft.com/download/pr/aad09a18-fd5d-45d3-91e5-9fc87e932d9f/7841d7a0b28d04148b262bea275c77952bcc175d5491b3f2f69825aed4490c10/Microsoft.VC.14.52.CRT.x86.Store.base.vsix#/store.zip"
+            ],
+            "hash": [
+                "639c5eb196f301f3d5fa29beb49e33a352a1f8b89682bf03f1ea9759164cc282",
+                "fe89f41db9fc0b512cc51281cfd242f340f1d110ebd57589d32eaf34d956a7dd",
+                "97fac068e1b7d84d2596394523ffd13f4d93878f7313361d39bbf7579a803fe4",
+                "c76a9b83081cbba779df5b27dd7f93b57a97ccd7bf31a2e1994d7841fdb49e4b",
+                "7841d7a0b28d04148b262bea275c77952bcc175d5491b3f2f69825aed4490c10"
+            ],
+            "extract_dir": [
+                "Contents",
+                "Contents",
+                "Contents",
+                "Contents",
+                "Contents"
+            ],
+            "env_set": {
+                "env!:PATH": "$dir\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx86\\x86;%WindowsSdkDir%bin\\%WindowsSDKVersion%x86;%PATH%",
+                "env!:INCLUDE": "$dir\\VC\\Tools\\MSVC\\14.52.37025\\include;%WindowsSdkDir%Include\\%WindowsSDKVersion%ucrt;%WindowsSdkDir%Include\\%WindowsSDKVersion%shared;%WindowsSdkDir%Include\\%WindowsSDKVersion%um;%WindowsSdkDir%Include\\%WindowsSDKVersion%winrt;%WindowsSdkDir%Include\\%WindowsSDKVersion%cppwinrt",
+                "env!:LIB": "$dir\\VC\\Tools\\MSVC\\14.52.37025\\lib\\x86;%WindowsSdkDir%Lib\\%WindowsSDKVersion%ucrt\\x86;%WindowsSdkDir%Lib\\%WindowsSDKVersion%um\\x86"
+            },
+            "bin": [
+                "VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx86\\x86\\cl.exe",
+                "VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx86\\x86\\link.exe",
+                "VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx86\\x86\\lib.exe",
+                "VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx86\\x86\\nmake.exe",
+                "VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx86\\x86\\dumpbin.exe",
+                "VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx86\\x86\\editbin.exe"
+            ]
+        },
+        "arm64": {
+            "url": [
+                "https://download.visualstudio.microsoft.com/download/pr/46b417e6-7d6b-4378-ac91-3797f9bff50f/434d0c0832dc8ea8d49628ee0cf48e769cd269a3015cd1a6251c2cedb96f6516/Microsoft.VC.14.52.Tools.HostARM64.TargetARM64.base.vsix#/tools.zip",
+                "https://download.visualstudio.microsoft.com/download/pr/46b417e6-7d6b-4378-ac91-3797f9bff50f/5decc3499f7e3b6d81bbb6679021ef7400839b03071cb046c2952f42c260bb67/Microsoft.VC.14.52.Tools.HostARM64.TargetARM64.Res.base.enu.vsix#/resources.zip",
+                "https://download.visualstudio.microsoft.com/download/pr/aad09a18-fd5d-45d3-91e5-9fc87e932d9f/97fac068e1b7d84d2596394523ffd13f4d93878f7313361d39bbf7579a803fe4/Microsoft.VC.14.52.CRT.Headers.base.vsix#/headers.zip",
+                "https://download.visualstudio.microsoft.com/download/pr/aad09a18-fd5d-45d3-91e5-9fc87e932d9f/54c0cfbe40939e96b7c82d0671608e04b431e3cc5e9d0bd778b8640f598ade0c/Microsoft.VC.14.52.CRT.ARM64.Desktop.base.vsix#/desktop.zip",
+                "https://download.visualstudio.microsoft.com/download/pr/aad09a18-fd5d-45d3-91e5-9fc87e932d9f/dae86797f7d478d15510a9a14a807b89d1f957205d5ca95ab53aabbeaada250a/Microsoft.VC.14.52.CRT.ARM64.Store.base.vsix#/store.zip"
+            ],
+            "hash": [
+                "434d0c0832dc8ea8d49628ee0cf48e769cd269a3015cd1a6251c2cedb96f6516",
+                "5decc3499f7e3b6d81bbb6679021ef7400839b03071cb046c2952f42c260bb67",
+                "97fac068e1b7d84d2596394523ffd13f4d93878f7313361d39bbf7579a803fe4",
+                "54c0cfbe40939e96b7c82d0671608e04b431e3cc5e9d0bd778b8640f598ade0c",
+                "dae86797f7d478d15510a9a14a807b89d1f957205d5ca95ab53aabbeaada250a"
+            ],
+            "extract_dir": [
+                "Contents",
+                "Contents",
+                "Contents",
+                "Contents",
+                "Contents"
+            ],
+            "env_set": {
+                "env!:PATH": "$dir\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostarm64\\arm64;%WindowsSdkDir%bin\\%WindowsSDKVersion%arm64;%PATH%",
+                "env!:INCLUDE": "$dir\\VC\\Tools\\MSVC\\14.52.37025\\include;%WindowsSdkDir%Include\\%WindowsSDKVersion%ucrt;%WindowsSdkDir%Include\\%WindowsSDKVersion%shared;%WindowsSdkDir%Include\\%WindowsSDKVersion%um;%WindowsSdkDir%Include\\%WindowsSDKVersion%winrt;%WindowsSdkDir%Include\\%WindowsSDKVersion%cppwinrt",
+                "env!:LIB": "$dir\\VC\\Tools\\MSVC\\14.52.37025\\lib\\arm64;%WindowsSdkDir%Lib\\%WindowsSDKVersion%ucrt\\arm64;%WindowsSdkDir%Lib\\%WindowsSDKVersion%um\\arm64"
+            },
+            "bin": [
+                "VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostarm64\\arm64\\cl.exe",
+                "VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostarm64\\arm64\\link.exe",
+                "VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostarm64\\arm64\\lib.exe",
+                "VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostarm64\\arm64\\nmake.exe",
+                "VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostarm64\\arm64\\dumpbin.exe",
+                "VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostarm64\\arm64\\editbin.exe"
+            ]
+        }
+    },
+    "pre_install": [
+        "$root = if ($bucket) { Find-BucketDirectory $bucket -Root } else { (Get-Item $url).Directory.Parent.Parent }",
+        "Copy-Item \"$root\\scripts\\msvc\\vcvars.ps1\" $dir",
+        "'@pwsh -NoExit -WorkingDirectory ~ -File \"%~dp0vcvars.ps1\"' | Set-Content \"$dir\\vcvars.cmd\""
+    ],
+    "shortcuts": [
+        [
+            "vcvars.cmd",
+            "Developer PowerShell for MSVC"
+        ]
+    ]
+}
