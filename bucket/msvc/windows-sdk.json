@@ -1,0 +1,99 @@
+{
+    "version": "10.0.28000.3231",
+    "description": "Windows SDK for C++ with headers, libraries, Universal CRT and build tools",
+    "homepage": "https://developer.microsoft.com/windows/downloads/windows-sdk/",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://aka.ms/WinSDKLicenseURL"
+    },
+    "architecture": {
+        "64bit": {
+            "url": [
+                "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.cpp/10.0.28000.3231/microsoft.windows.sdk.cpp.10.0.28000.3231.nupkg#/microsoft.windows.sdk.cpp.zip",
+                "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.cpp.x64/10.0.28000.3231/microsoft.windows.sdk.cpp.x64.10.0.28000.3231.nupkg#/microsoft.windows.sdk.cpp.x64.zip"
+            ],
+            "hash": [
+                "sha512:f4ff1b1967c5a4ed9a00834256b93b5a0e3f2b35f804148c6eb80949f22ad6275aee931d880f31d483ef34a0b10a0ed541f1aa1b2ed9cf5db02be0b7b42e1cdb",
+                "sha512:c91d5082efe0195cd340d0786a2d60116a15fb12d5afbcb8bff5e29a16267741e9099c7df249172980ebeb8bfc7c7fdb9cf1d5c8477290b707a3b189b8f6d38b"
+            ],
+            "extract_dir": [
+                "c",
+                "c"
+            ],
+            "env_set": {
+                "WindowsSdkDir": "$dir\\",
+                "WindowsSDKVersion": "10.0.28000.0\\",
+                "env!:PATH": "%WindowsSdkDir%bin\\%WindowsSDKVersion%x64;%PATH%",
+                "env!:INCLUDE": "%WindowsSdkDir%Include\\%WindowsSDKVersion%ucrt;%WindowsSdkDir%Include\\%WindowsSDKVersion%shared;%WindowsSdkDir%Include\\%WindowsSDKVersion%um;%WindowsSdkDir%Include\\%WindowsSDKVersion%winrt;%WindowsSdkDir%Include\\%WindowsSDKVersion%cppwinrt",
+                "env!:LIB": "%WindowsSdkDir%Lib\\%WindowsSDKVersion%ucrt\\x64;%WindowsSdkDir%Lib\\%WindowsSDKVersion%um\\x64"
+            },
+            "bin": [
+                "bin\\10.0.28000.0\\x64\\rc.exe",
+                "bin\\10.0.28000.0\\x64\\mt.exe",
+                "bin\\10.0.28000.0\\x64\\midl.exe",
+                "bin\\10.0.28000.0\\x64\\signtool.exe",
+                "bin\\10.0.28000.0\\x64\\makeappx.exe"
+            ]
+        },
+        "32bit": {
+            "url": [
+                "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.cpp/10.0.28000.3231/microsoft.windows.sdk.cpp.10.0.28000.3231.nupkg#/microsoft.windows.sdk.cpp.zip",
+                "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.cpp.x86/10.0.28000.3231/microsoft.windows.sdk.cpp.x86.10.0.28000.3231.nupkg#/microsoft.windows.sdk.cpp.x86.zip"
+            ],
+            "hash": [
+                "sha512:f4ff1b1967c5a4ed9a00834256b93b5a0e3f2b35f804148c6eb80949f22ad6275aee931d880f31d483ef34a0b10a0ed541f1aa1b2ed9cf5db02be0b7b42e1cdb",
+                "sha512:e654b83a178c3eb3c707fa84577de4d13e1b11828209c2432f071dfa91d0a0a354a7ac922f635b2694480b66f717b708ae0f59fc3ce9a3e1f208a36d57748c9c"
+            ],
+            "extract_dir": [
+                "c",
+                "c"
+            ],
+            "env_set": {
+                "WindowsSdkDir": "$dir\\",
+                "WindowsSDKVersion": "10.0.28000.0\\",
+                "env!:PATH": "%WindowsSdkDir%bin\\%WindowsSDKVersion%x86;%PATH%",
+                "env!:INCLUDE": "%WindowsSdkDir%Include\\%WindowsSDKVersion%ucrt;%WindowsSdkDir%Include\\%WindowsSDKVersion%shared;%WindowsSdkDir%Include\\%WindowsSDKVersion%um;%WindowsSdkDir%Include\\%WindowsSDKVersion%winrt;%WindowsSdkDir%Include\\%WindowsSDKVersion%cppwinrt",
+                "env!:LIB": "%WindowsSdkDir%Lib\\%WindowsSDKVersion%ucrt\\x86;%WindowsSdkDir%Lib\\%WindowsSDKVersion%um\\x86"
+            },
+            "bin": [
+                "bin\\10.0.28000.0\\x86\\rc.exe",
+                "bin\\10.0.28000.0\\x86\\mt.exe",
+                "bin\\10.0.28000.0\\x86\\midl.exe",
+                "bin\\10.0.28000.0\\x86\\signtool.exe",
+                "bin\\10.0.28000.0\\x86\\makeappx.exe"
+            ]
+        },
+        "arm64": {
+            "url": [
+                "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.cpp/10.0.28000.3231/microsoft.windows.sdk.cpp.10.0.28000.3231.nupkg#/microsoft.windows.sdk.cpp.zip",
+                "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.cpp.arm64/10.0.28000.3231/microsoft.windows.sdk.cpp.arm64.10.0.28000.3231.nupkg#/microsoft.windows.sdk.cpp.arm64.zip"
+            ],
+            "hash": [
+                "sha512:f4ff1b1967c5a4ed9a00834256b93b5a0e3f2b35f804148c6eb80949f22ad6275aee931d880f31d483ef34a0b10a0ed541f1aa1b2ed9cf5db02be0b7b42e1cdb",
+                "sha512:d0ef1bd4127658b6a6198cbf22284df8c00c08708c824a91d33eca83b7999f96dfec845c4b0b754a7ea048e1fe75f23b0b7e9cbcf3532fa7475124613c152ca2"
+            ],
+            "extract_dir": [
+                "c",
+                "c"
+            ],
+            "env_set": {
+                "WindowsSdkDir": "$dir\\",
+                "WindowsSDKVersion": "10.0.28000.0\\",
+                "env!:PATH": "%WindowsSdkDir%bin\\%WindowsSDKVersion%arm64;%PATH%",
+                "env!:INCLUDE": "%WindowsSdkDir%Include\\%WindowsSDKVersion%ucrt;%WindowsSdkDir%Include\\%WindowsSDKVersion%shared;%WindowsSdkDir%Include\\%WindowsSDKVersion%um;%WindowsSdkDir%Include\\%WindowsSDKVersion%winrt;%WindowsSdkDir%Include\\%WindowsSDKVersion%cppwinrt",
+                "env!:LIB": "%WindowsSdkDir%Lib\\%WindowsSDKVersion%ucrt\\arm64;%WindowsSdkDir%Lib\\%WindowsSDKVersion%um\\arm64"
+            },
+            "bin": [
+                "bin\\10.0.28000.0\\arm64\\rc.exe",
+                "bin\\10.0.28000.0\\arm64\\mt.exe",
+                "bin\\10.0.28000.0\\arm64\\midl.exe",
+                "bin\\10.0.28000.0\\arm64\\signtool.exe",
+                "bin\\10.0.28000.0\\arm64\\makeappx.exe"
+            ]
+        }
+    },
+    "extract_to": [
+        ".",
+        "Lib\\10.0.28000.0"
+    ]
+}

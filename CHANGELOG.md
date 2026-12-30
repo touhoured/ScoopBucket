@@ -2,6 +2,7 @@
 
 ## 2026-12-31
 
+- **Added** `windows-sdk` with standalone Windows SDK tools, headers and libraries. Its tool shims use `WindowsSdkDir` and `WindowsSDKVersion` to locate the installed SDK.
 - **Added** `ladybird` for official Windows x64 alpha releases. The Scoop shim and shortcut use `persist\ladybird` as the profile directory. Launching the executable directly uses the default profile.
 - **Deprecated** `ladybird-nightly`. Install `ladybird` separately. Existing profiles are not migrated automatically.
 
