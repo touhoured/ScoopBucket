@@ -1,0 +1,28 @@
+name: Update MSVC and Windows SDK
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update-msvc
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Update manifests
+        shell: pwsh
+        run: |
+          ./scripts/msvc/update.ps1
+          if (git status --porcelain -- bucket/msvc) {
+            git add -- bucket/msvc
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Update MSVC and Windows SDK'
+            git push
+          }
