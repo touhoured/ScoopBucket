@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31
+
+- **Added** `ladybird` for official Windows x64 alpha releases. The Scoop shim and shortcut use `persist\ladybird` as the profile directory. Launching the executable directly uses the default profile.
+- **Deprecated** `ladybird-nightly`. Install `ladybird` separately. Existing profiles are not migrated automatically.
+
 ## 2026-12-28
 
 - **Changed** `freehand` now tracks `touhoured/FreeHand` for Persistent reasoning with ChatGPT sign-in. Reinstall to switch builds at the same version.
