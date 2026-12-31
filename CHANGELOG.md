@@ -18,6 +18,7 @@
 ## 2026-12-27
 
 - **Deprecated** `sarasagothic-superttc`, `pingfang-sf-sc-vf`, `harmonyos-sans-sc-vf`, `misans-vf`, and ten Maple Mono variants. Their manifests moved to `deprecated/` and no longer receive updates through this bucket. The supported Maple Mono packages are `maple-mono-nf-cn-vf` and `maple-mono-nl-nf-cn-vf`.
+- **Migration** For Maple Mono 8.0, switch from `maple-mono-normal-nf-cn-vf` to `maple-mono-nf-cn-vf` (ligatures) or from `maple-mono-normal-nl-nf-cn-vf` to `maple-mono-nl-nf-cn-vf` (no ligatures). Both replacements use the default glyph shapes. Select the new font family in your apps before uninstalling the Normal variant.
 - **Changed** Maple Mono and Noto variable fonts to register by Windows Shell title rather than filename. Reinstall existing packages to apply the new registration names.
 
 ## 2026-12-25
