@@ -2,6 +2,7 @@
 
 ## 2026-12-31
 
+- Deprecated `hydra-download-manager`. Version 1.2.0 is archived in `deprecated/` and no longer checked for updates.
 - Added `ntmount` (Windows 11 24H2+, admin). In PowerShell use `mount.exe`.
 - Added `msvc` + `windows-sdk`. Reinstall both from this bucket; use `vcvars.ps1` instead of the old wrappers.
 - `msvc` and `windows-sdk` now use Scoop `checkver` and `autoupdate` through Excavator. The separate daily workflow was removed.
