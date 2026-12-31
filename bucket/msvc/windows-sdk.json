@@ -94,6 +94,102 @@
     },
     "extract_to": [
         ".",
-        "Lib\\10.0.28000.0"
-    ]
+        "Lib\\kit"
+    ],
+    "pre_install": "Rename-Item \"$dir\\Lib\\kit\" (Get-Item \"$dir\\Include\\*\").Name",
+    "checkver": {
+        "url": "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.cpp/index.json",
+        "script": [
+            "$versions = @(",
+            "    ($page | ConvertFrom-Json).versions",
+            "    foreach ($cpu in 'x64', 'x86', 'arm64') {",
+            "        (Invoke-RestMethod \"https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.cpp.$cpu/index.json\").versions",
+            "    }",
+            ")",
+            "$versions -notlike '*-*' | Group-Object | Where-Object Count -eq 4 | Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1 -ExpandProperty Name"
+        ],
+        "regex": "([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": [
+                    "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.cpp/$version/microsoft.windows.sdk.cpp.$version.nupkg#/microsoft.windows.sdk.cpp.zip",
+                    "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.cpp.x64/$version/microsoft.windows.sdk.cpp.x64.$version.nupkg#/microsoft.windows.sdk.cpp.x64.zip"
+                ],
+                "hash": [
+                    {
+                        "url": "https://www.nuget.org/api/v2/Packages(Id='microsoft.windows.sdk.cpp',Version='$version')",
+                        "regex": "<d:PackageHash>$base64"
+                    },
+                    {
+                        "url": "https://www.nuget.org/api/v2/Packages(Id='microsoft.windows.sdk.cpp.x64',Version='$version')",
+                        "regex": "<d:PackageHash>$base64"
+                    }
+                ],
+                "env_set": {
+                    "WindowsSDKVersion": "$matchHead.0\\"
+                },
+                "bin": [
+                    "bin\\$matchHead.0\\x64\\rc.exe",
+                    "bin\\$matchHead.0\\x64\\mt.exe",
+                    "bin\\$matchHead.0\\x64\\midl.exe",
+                    "bin\\$matchHead.0\\x64\\signtool.exe",
+                    "bin\\$matchHead.0\\x64\\makeappx.exe"
+                ]
+            },
+            "32bit": {
+                "url": [
+                    "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.cpp/$version/microsoft.windows.sdk.cpp.$version.nupkg#/microsoft.windows.sdk.cpp.zip",
+                    "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.cpp.x86/$version/microsoft.windows.sdk.cpp.x86.$version.nupkg#/microsoft.windows.sdk.cpp.x86.zip"
+                ],
+                "hash": [
+                    {
+                        "url": "https://www.nuget.org/api/v2/Packages(Id='microsoft.windows.sdk.cpp',Version='$version')",
+                        "regex": "<d:PackageHash>$base64"
+                    },
+                    {
+                        "url": "https://www.nuget.org/api/v2/Packages(Id='microsoft.windows.sdk.cpp.x86',Version='$version')",
+                        "regex": "<d:PackageHash>$base64"
+                    }
+                ],
+                "env_set": {
+                    "WindowsSDKVersion": "$matchHead.0\\"
+                },
+                "bin": [
+                    "bin\\$matchHead.0\\x86\\rc.exe",
+                    "bin\\$matchHead.0\\x86\\mt.exe",
+                    "bin\\$matchHead.0\\x86\\midl.exe",
+                    "bin\\$matchHead.0\\x86\\signtool.exe",
+                    "bin\\$matchHead.0\\x86\\makeappx.exe"
+                ]
+            },
+            "arm64": {
+                "url": [
+                    "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.cpp/$version/microsoft.windows.sdk.cpp.$version.nupkg#/microsoft.windows.sdk.cpp.zip",
+                    "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.cpp.arm64/$version/microsoft.windows.sdk.cpp.arm64.$version.nupkg#/microsoft.windows.sdk.cpp.arm64.zip"
+                ],
+                "hash": [
+                    {
+                        "url": "https://www.nuget.org/api/v2/Packages(Id='microsoft.windows.sdk.cpp',Version='$version')",
+                        "regex": "<d:PackageHash>$base64"
+                    },
+                    {
+                        "url": "https://www.nuget.org/api/v2/Packages(Id='microsoft.windows.sdk.cpp.arm64',Version='$version')",
+                        "regex": "<d:PackageHash>$base64"
+                    }
+                ],
+                "env_set": {
+                    "WindowsSDKVersion": "$matchHead.0\\"
+                },
+                "bin": [
+                    "bin\\$matchHead.0\\arm64\\rc.exe",
+                    "bin\\$matchHead.0\\arm64\\mt.exe",
+                    "bin\\$matchHead.0\\arm64\\midl.exe",
+                    "bin\\$matchHead.0\\arm64\\signtool.exe",
+                    "bin\\$matchHead.0\\arm64\\makeappx.exe"
+                ]
+            }
+        }
+    }
 }

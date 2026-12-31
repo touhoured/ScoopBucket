@@ -4,6 +4,7 @@
 
 - Added `ntmount` (Windows 11 24H2+, admin). In PowerShell use `mount.exe`.
 - Added `msvc` + `windows-sdk`. Reinstall both from this bucket; use `vcvars.ps1` instead of the old wrappers.
+- `msvc` and `windows-sdk` now use Scoop `checkver` and `autoupdate` through Excavator. The separate daily workflow was removed.
 - **Scoop:** Native shims expand SDK `%VAR%` references at launch; tool paths stay process-local.
 - Replaced `ladybird-nightly` with `ladybird` (Windows x64 alpha). Install separately; migrate profiles manually. Use the shim or shortcut for `persist\ladybird`.
 

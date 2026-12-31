@@ -127,5 +127,84 @@
             "vcvars.cmd",
             "Developer PowerShell for MSVC"
         ]
-    ]
+    ],
+    "checkver": {
+        "url": "https://aka.ms/vs/stable/channel",
+        "script": "& (Join-Path (Split-Path $file) '..\\..\\scripts\\msvc\\checkver.ps1') $page",
+        "regex": "(?<version>[\\d.]+) (?<tools>[\\d.]+) https://go.microsoft.com/fwlink/\\?LinkId=(?<license>\\d+) \\S+/pr/(?<headers>\\S+) \\S+/pr/(?<X64tools>\\S+) \\S+/pr/(?<X64resources>\\S+) \\S+/pr/(?<X64desktop>\\S+) \\S+/pr/(?<X64store>\\S+) \\S+/pr/(?<X86tools>\\S+) \\S+/pr/(?<X86resources>\\S+) \\S+/pr/(?<X86desktop>\\S+) \\S+/pr/(?<X86store>\\S+) \\S+/pr/(?<Arm64tools>\\S+) \\S+/pr/(?<Arm64resources>\\S+) \\S+/pr/(?<Arm64desktop>\\S+) \\S+/pr/(?<Arm64store>\\S+)"
+    },
+    "autoupdate": {
+        "license": {
+            "identifier": "Proprietary",
+            "url": "https://go.microsoft.com/fwlink/?LinkId=$matchLicense"
+        },
+        "architecture": {
+            "64bit": {
+                "url": [
+                    "https://download.visualstudio.microsoft.com/download/pr/$matchX64tools#/tools.zip",
+                    "https://download.visualstudio.microsoft.com/download/pr/$matchX64resources#/resources.zip",
+                    "https://download.visualstudio.microsoft.com/download/pr/$matchHeaders#/headers.zip",
+                    "https://download.visualstudio.microsoft.com/download/pr/$matchX64desktop#/desktop.zip",
+                    "https://download.visualstudio.microsoft.com/download/pr/$matchX64store#/store.zip"
+                ],
+                "env_set": {
+                    "env!:PATH": "$dir\\VC\\Tools\\MSVC\\$matchTools\\bin\\Hostx64\\x64;%WindowsSdkDir%bin\\%WindowsSDKVersion%x64;%PATH%",
+                    "env!:INCLUDE": "$dir\\VC\\Tools\\MSVC\\$matchTools\\include;%WindowsSdkDir%Include\\%WindowsSDKVersion%ucrt;%WindowsSdkDir%Include\\%WindowsSDKVersion%shared;%WindowsSdkDir%Include\\%WindowsSDKVersion%um;%WindowsSdkDir%Include\\%WindowsSDKVersion%winrt;%WindowsSdkDir%Include\\%WindowsSDKVersion%cppwinrt",
+                    "env!:LIB": "$dir\\VC\\Tools\\MSVC\\$matchTools\\lib\\x64;%WindowsSdkDir%Lib\\%WindowsSDKVersion%ucrt\\x64;%WindowsSdkDir%Lib\\%WindowsSDKVersion%um\\x64"
+                },
+                "bin": [
+                    "VC\\Tools\\MSVC\\$matchTools\\bin\\Hostx64\\x64\\cl.exe",
+                    "VC\\Tools\\MSVC\\$matchTools\\bin\\Hostx64\\x64\\link.exe",
+                    "VC\\Tools\\MSVC\\$matchTools\\bin\\Hostx64\\x64\\lib.exe",
+                    "VC\\Tools\\MSVC\\$matchTools\\bin\\Hostx64\\x64\\nmake.exe",
+                    "VC\\Tools\\MSVC\\$matchTools\\bin\\Hostx64\\x64\\dumpbin.exe",
+                    "VC\\Tools\\MSVC\\$matchTools\\bin\\Hostx64\\x64\\editbin.exe"
+                ]
+            },
+            "32bit": {
+                "url": [
+                    "https://download.visualstudio.microsoft.com/download/pr/$matchX86tools#/tools.zip",
+                    "https://download.visualstudio.microsoft.com/download/pr/$matchX86resources#/resources.zip",
+                    "https://download.visualstudio.microsoft.com/download/pr/$matchHeaders#/headers.zip",
+                    "https://download.visualstudio.microsoft.com/download/pr/$matchX86desktop#/desktop.zip",
+                    "https://download.visualstudio.microsoft.com/download/pr/$matchX86store#/store.zip"
+                ],
+                "env_set": {
+                    "env!:PATH": "$dir\\VC\\Tools\\MSVC\\$matchTools\\bin\\Hostx86\\x86;%WindowsSdkDir%bin\\%WindowsSDKVersion%x86;%PATH%",
+                    "env!:INCLUDE": "$dir\\VC\\Tools\\MSVC\\$matchTools\\include;%WindowsSdkDir%Include\\%WindowsSDKVersion%ucrt;%WindowsSdkDir%Include\\%WindowsSDKVersion%shared;%WindowsSdkDir%Include\\%WindowsSDKVersion%um;%WindowsSdkDir%Include\\%WindowsSDKVersion%winrt;%WindowsSdkDir%Include\\%WindowsSDKVersion%cppwinrt",
+                    "env!:LIB": "$dir\\VC\\Tools\\MSVC\\$matchTools\\lib\\x86;%WindowsSdkDir%Lib\\%WindowsSDKVersion%ucrt\\x86;%WindowsSdkDir%Lib\\%WindowsSDKVersion%um\\x86"
+                },
+                "bin": [
+                    "VC\\Tools\\MSVC\\$matchTools\\bin\\Hostx86\\x86\\cl.exe",
+                    "VC\\Tools\\MSVC\\$matchTools\\bin\\Hostx86\\x86\\link.exe",
+                    "VC\\Tools\\MSVC\\$matchTools\\bin\\Hostx86\\x86\\lib.exe",
+                    "VC\\Tools\\MSVC\\$matchTools\\bin\\Hostx86\\x86\\nmake.exe",
+                    "VC\\Tools\\MSVC\\$matchTools\\bin\\Hostx86\\x86\\dumpbin.exe",
+                    "VC\\Tools\\MSVC\\$matchTools\\bin\\Hostx86\\x86\\editbin.exe"
+                ]
+            },
+            "arm64": {
+                "url": [
+                    "https://download.visualstudio.microsoft.com/download/pr/$matchArm64tools#/tools.zip",
+                    "https://download.visualstudio.microsoft.com/download/pr/$matchArm64resources#/resources.zip",
+                    "https://download.visualstudio.microsoft.com/download/pr/$matchHeaders#/headers.zip",
+                    "https://download.visualstudio.microsoft.com/download/pr/$matchArm64desktop#/desktop.zip",
+                    "https://download.visualstudio.microsoft.com/download/pr/$matchArm64store#/store.zip"
+                ],
+                "env_set": {
+                    "env!:PATH": "$dir\\VC\\Tools\\MSVC\\$matchTools\\bin\\Hostarm64\\arm64;%WindowsSdkDir%bin\\%WindowsSDKVersion%arm64;%PATH%",
+                    "env!:INCLUDE": "$dir\\VC\\Tools\\MSVC\\$matchTools\\include;%WindowsSdkDir%Include\\%WindowsSDKVersion%ucrt;%WindowsSdkDir%Include\\%WindowsSDKVersion%shared;%WindowsSdkDir%Include\\%WindowsSDKVersion%um;%WindowsSdkDir%Include\\%WindowsSDKVersion%winrt;%WindowsSdkDir%Include\\%WindowsSDKVersion%cppwinrt",
+                    "env!:LIB": "$dir\\VC\\Tools\\MSVC\\$matchTools\\lib\\arm64;%WindowsSdkDir%Lib\\%WindowsSDKVersion%ucrt\\arm64;%WindowsSdkDir%Lib\\%WindowsSDKVersion%um\\arm64"
+                },
+                "bin": [
+                    "VC\\Tools\\MSVC\\$matchTools\\bin\\Hostarm64\\arm64\\cl.exe",
+                    "VC\\Tools\\MSVC\\$matchTools\\bin\\Hostarm64\\arm64\\link.exe",
+                    "VC\\Tools\\MSVC\\$matchTools\\bin\\Hostarm64\\arm64\\lib.exe",
+                    "VC\\Tools\\MSVC\\$matchTools\\bin\\Hostarm64\\arm64\\nmake.exe",
+                    "VC\\Tools\\MSVC\\$matchTools\\bin\\Hostarm64\\arm64\\dumpbin.exe",
+                    "VC\\Tools\\MSVC\\$matchTools\\bin\\Hostarm64\\arm64\\editbin.exe"
+                ]
+            }
+        }
+    }
 }
