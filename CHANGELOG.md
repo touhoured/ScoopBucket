@@ -2,6 +2,7 @@
 
 ## 2026-12-31
 
+- **Added** `ntmount` for bind mounts on Windows 11 24H2 or later. Run `ntmount`, `mount`, and `umount` from an elevated terminal. In PowerShell, use `mount.exe` to bypass the `mount` alias.
 - **Added** `msvc` and `windows-sdk`. Install both for Windows development. Run tools directly, or open **Developer PowerShell for MSVC** or dot-source `. "$(scoop prefix msvc)\vcvars.ps1"` for the full shell environment. Reinstall both packages if migrating from the standalone bucket; the `msvc` and `windows-sdk` command wrappers are no longer provided.
 - **Scoop features** Native tool shims expand `%WindowsSdkDir%` and `%WindowsSDKVersion%` at launch. The SDK publishes these two variables; tool `PATH`, `INCLUDE` and `LIB` changes stay in the tool process or activated shell.
 - **Added** `ladybird` for official Windows x64 alpha releases. The Scoop shim and shortcut use `persist\ladybird` as the profile directory. Launching the executable directly uses the default profile.
