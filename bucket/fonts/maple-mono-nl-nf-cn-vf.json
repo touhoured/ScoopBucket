@@ -1,10 +1,10 @@
 {
-    "version": "8.0-beta.4",
+    "version": "8.0",
     "description": "Maple Mono NL variable programming font with Nerd Fonts icons and Simplified Chinese character support (no ligatures).",
     "homepage": "https://github.com/subframe7536/maple-font",
     "license": "OFL-1.1",
-    "url": "https://github.com/subframe7536/maple-font/releases/download/v8.0-beta.4/MapleMonoNL-NF-CN-VF.zip",
-    "hash": "ab028b2c4e1c0415db83e98f58febe15c4295f4dad0bf1f5c65573111538bb5f",
+    "url": "https://github.com/subframe7536/maple-font/releases/download/v8.0/MapleMonoNL-NF-CN-VF.zip",
+    "hash": "9006445171bc0aa8350c9d34b1c31b2efb6c9383473f4157caa330c72fa52685",
     "installer": {
         "script": [
             "$fontKey = 'HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
