@@ -1,25 +1,41 @@
 {
     "version": "0.18.0",
+    "description": "Weasel (小狼毫), the Rime input method for Windows.",
     "homepage": "https://rime.im/",
     "license": "GPL-3.0-or-later",
-    "url": "https://github.com/rime/weasel/releases/download/0.18.0/weasel-0.18.0.0-installer.exe",
-    "hash": "f2eebdc008df4516a3392fb581885974a1af4a66aef8609bbdc9f7910b9943a8",
     "architecture": {
         "64bit": {
+            "url": "https://github.com/rime/weasel/releases/download/0.18.0/weasel-0.18.0.0-installer.exe",
+            "hash": "f2eebdc008df4516a3392fb581885974a1af4a66aef8609bbdc9f7910b9943a8",
             "installer": {
+                "script": "Expand-7zipArchive \"$dir\\$fname\" -Overwrite Skip -Switches '-x!$PLUGINSDIR -x!uninstall.exe -x!weaselARM*.dll' -Removal"
+            },
+            "post_install": [
+                "$key = 'Software\\Rime\\Weasel'",
+                "$machine = [Microsoft.Win32.RegistryKey]::OpenBaseKey('LocalMachine', 'Registry32').CreateSubKey($key)",
+                "$machine.SetValue('WeaselRoot', $original_dir)",
+                "$machine.SetValue('ServerExecutable', 'WeaselServer.exe')",
+                "[Microsoft.Win32.Registry]::CurrentUser.CreateSubKey($key).SetValue('RimeUserDir', \"$persist_dir\\user\")",
+                "foreach ($entry in @(@('SysWOW64', 'weasel.dll'), @('System32', 'weaselx64.dll'))) {",
+                "    $systemDir, $dll = $entry",
+                "    $process = Start-Process \"$env:WINDIR\\$systemDir\\regsvr32.exe\" ('/s \"{0}\\{1}\"' -f $original_dir, $dll) -Wait -PassThru",
+                "    if ($process.ExitCode) { throw \"regsvr32 failed for $dll (exit code $($process.ExitCode))\" }",
+                "}"
+            ],
+            "pre_uninstall": "Start-Process \"$dir\\WeaselServer.exe\" /quit -Wait",
+            "uninstaller": {
                 "script": [
-                    "# 64-bit files before 32-bit",
-                    "Expand-7zipArchive \"$dir\\$fname\" -Overwrite Skip -Removal",
-                    "(Start-Process \"$dir\\WeaselSetup.exe\" /s -PassThru).WaitForExit()"
-                ]
-            }
-        },
-        "32bit": {
-            "installer": {
-                "script": [
-                    "# 32-bit files after 64-bit",
-                    "Expand-7zipArchive \"$dir\\$fname\" -Overwrite All -Removal",
-                    "(Start-Process \"$dir\\WeaselSetup.exe\" /s -PassThru).WaitForExit()"
+                    "if ($cmd -eq 'update') { return }",
+                    "foreach ($entry in @(@('SysWOW64', 'weasel.dll'), @('System32', 'weaselx64.dll'))) {",
+                    "    $systemDir, $dll = $entry",
+                    "    $process = Start-Process \"$env:WINDIR\\$systemDir\\regsvr32.exe\" ('/s /u \"{0}\\{1}\"' -f $dir, $dll) -Wait -PassThru",
+                    "    if ($process.ExitCode) { throw \"regsvr32 failed for $dll (exit code $($process.ExitCode))\" }",
+                    "}",
+                    "$key = 'Software\\Rime\\Weasel'",
+                    "$machine = [Microsoft.Win32.RegistryKey]::OpenBaseKey('LocalMachine', 'Registry32').OpenSubKey($key, $true)",
+                    "$machine.DeleteValue('WeaselRoot')",
+                    "$machine.DeleteValue('ServerExecutable')",
+                    "Remove-ItemProperty \"HKCU:\\$key\" RimeUserDir -ErrorAction Stop"
                 ]
             }
         }
@@ -31,14 +47,14 @@
         ]
     ],
     "persist": "user",
-    "pre_uninstall": [
-        "Start-Process \"$dir\\WeaselServer.exe\" /quit -Wait",
-        "Start-Process \"$dir\\WeaselSetup.exe\" /u -Wait"
-    ],
     "checkver": {
         "github": "rime/weasel"
     },
     "autoupdate": {
-        "url": "https://github.com/rime/weasel/releases/download/$version/weasel-$version.0-installer.exe"
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/rime/weasel/releases/download/$version/weasel-$version.0-installer.exe"
+            }
+        }
     }
 }

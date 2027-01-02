@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-02
+
+- `weasel-np` now registers DLLs directly from Scoop (Windows x64, admin required). Existing users need to back up Rime data and reinstall.
+
 ## 2026-12-31
 
 - Deprecated `hydra-download-manager`.
