@@ -1,4 +1,4 @@
 - Use PowerShell 7.7 for development and tests (from WSL: `~/bin/pwsh.exe -NoProfile -File ./bin/test.ps1`). Keep scripts compatible with 7.4+.
 - Manifests and PowerShell scripts: follow [scoop](.agents/skills/scoop/SKILL.md).
 - After manifest edits, run the repository linter (`./bin/test.ps1`).
-- Highlight newly adopted Scoop features in CHANGELOG.md and document reusable patterns in the Scoop skill. Include behavior changes, migrations, and deprecations; skip routine version bumps, checkver/autoupdate-only fixes, and internal refactors.
+- Keep CHANGELOG.md concise. Summarize newly adopted Scoop features, behavior changes, migrations, and deprecations without implementation details or step-by-step instructions. Document reusable patterns in the Scoop skill. Skip routine version bumps, checkver/autoupdate-only fixes, and internal refactors.
